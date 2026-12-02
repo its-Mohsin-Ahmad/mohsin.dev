@@ -1,25 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 
-interface GravityDot {
-  x: number;
-  y: number;
+interface GridDot {
   homeX: number;
   homeY: number;
+  x: number;
+  y: number;
   vx: number;
   vy: number;
   radius: number;
-  alpha: number;
-  color: string;
-  phase: number;
-  speed: number;
 }
-
-const DOT_COLORS = [
-  '255, 90, 0',   // --color-orange-primary
-  '255, 106, 0',  // --color-orange-bright
-  '255, 154, 53', // --color-amber
-  '255, 255, 255',
-];
 
 export const CustomCursor: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -38,41 +27,44 @@ export const CustomCursor: React.FC = () => {
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    const GRID_SPACING = 34;
+    const BASE_RADIUS = 1.35;
+    const MAX_RADIUS = 4.6;
+    const GRAVITY_RADIUS = 175;
+
     const mouse = {
-      x: width / 2,
-      y: height / 2,
-      smoothX: width / 2,
-      smoothY: height / 2,
+      x: -9999,
+      y: -9999,
+      smoothX: -9999,
+      smoothY: -9999,
       active: false,
       hovered: false,
       pulse: 0,
     };
 
-    const dots: GravityDot[] = [];
+    const dots: GridDot[] = [];
 
-    const createDots = () => {
+    const buildGrid = () => {
       dots.length = 0;
-      const count = Math.min(115, Math.max(55, Math.floor((width * height) / 14500)));
-      for (let i = 0; i < count; i++) {
-        const homeX = Math.random() * width;
-        const homeY = Math.random() * height;
-        const isWhite = Math.random() > 0.72;
-        const color = isWhite
-          ? DOT_COLORS[3]
-          : DOT_COLORS[Math.floor(Math.random() * 3)];
-        dots.push({
-          x: homeX,
-          y: homeY,
-          homeX,
-          homeY,
-          vx: 0,
-          vy: 0,
-          radius: isWhite ? 1.3 + Math.random() * 1.2 : 1.7 + Math.random() * 1.8,
-          alpha: isWhite ? 0.25 + Math.random() * 0.25 : 0.4 + Math.random() * 0.4,
-          color,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.008 + Math.random() * 0.012,
-        });
+      const cols = Math.ceil(width / GRID_SPACING) + 1;
+      const rows = Math.ceil(height / GRID_SPACING) + 1;
+      const offsetX = (width - (cols - 1) * GRID_SPACING) / 2;
+      const offsetY = (height - (rows - 1) * GRID_SPACING) / 2;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const hx = offsetX + c * GRID_SPACING;
+          const hy = offsetY + r * GRID_SPACING;
+          dots.push({
+            homeX: hx,
+            homeY: hy,
+            x: hx,
+            y: hy,
+            vx: 0,
+            vy: 0,
+            radius: BASE_RADIUS,
+          });
+        }
       }
     };
 
@@ -85,12 +77,16 @@ export const CustomCursor: React.FC = () => {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      createDots();
+      buildGrid();
     };
 
     resize();
 
     const onMouseMove = (e: MouseEvent) => {
+      if (!mouse.active) {
+        mouse.smoothX = e.clientX;
+        mouse.smoothY = e.clientY;
+      }
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       mouse.active = true;
@@ -98,18 +94,6 @@ export const CustomCursor: React.FC = () => {
 
     const onMouseDown = () => {
       mouse.pulse = 1;
-      // Outward gravity shockwave on click
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        const dx = d.x - mouse.x;
-        const dy = d.y - mouse.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 220 && dist > 0.1) {
-          const force = (1 - dist / 220) * 9;
-          d.vx += (dx / dist) * force;
-          d.vy += (dy / dist) * force;
-        }
-      }
     };
 
     const onMouseOver = (e: MouseEvent) => {
@@ -136,85 +120,71 @@ export const CustomCursor: React.FC = () => {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Smooth cursor tracking
-      mouse.smoothX += (mouse.x - mouse.smoothX) * 0.22;
-      mouse.smoothY += (mouse.y - mouse.smoothY) * 0.22;
-      mouse.pulse *= 0.88;
+      if (mouse.active) {
+        mouse.smoothX += (mouse.x - mouse.smoothX) * 0.25;
+        mouse.smoothY += (mouse.y - mouse.smoothY) * 0.25;
+      }
+      mouse.pulse *= 0.86;
 
-      const gravityRadius = mouse.hovered ? 230 : 175;
-      const pullStrength = mouse.hovered ? 0.085 : 0.055;
+      const activeRadius = (mouse.hovered ? GRAVITY_RADIUS + 35 : GRAVITY_RADIUS) + mouse.pulse * 35;
 
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i];
-        d.phase += d.speed;
+        let targetX = d.homeX;
+        let targetY = d.homeY;
+        let influence = 0;
 
-        // Gentle ambient orbital drift around home position
-        const driftX = d.homeX + Math.cos(d.phase) * 18;
-        const driftY = d.homeY + Math.sin(d.phase * 0.9) * 18;
-
-        // Spring back toward home drift
-        d.vx += (driftX - d.x) * 0.018;
-        d.vy += (driftY - d.y) * 0.018;
-
-        // Cursor gravity well + subtle orbital swirl
         if (mouse.active) {
-          const dx = mouse.smoothX - d.x;
-          const dy = mouse.smoothY - d.y;
+          const dx = mouse.smoothX - d.homeX;
+          const dy = mouse.smoothY - d.homeY;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < gravityRadius && dist > 1) {
-            const falloff = 1 - dist / gravityRadius;
-            const force = falloff * falloff * pullStrength * 14;
-            const nx = dx / dist;
-            const ny = dy / dist;
+          if (dist < activeRadius) {
+            // Smooth cubic falloff from cursor center
+            const t = 1 - dist / activeRadius;
+            influence = t * t * (3 - 2 * t);
 
-            // Radial gravity pull + slight tangential swirl
-            d.vx += nx * force - ny * force * 0.35;
-            d.vy += ny * force + nx * force * 0.35;
-
-            // Constellation line to cursor when close
-            if (dist < gravityRadius * 0.72) {
-              ctx.beginPath();
-              ctx.moveTo(d.x, d.y);
-              ctx.lineTo(mouse.smoothX, mouse.smoothY);
-              ctx.strokeStyle = `rgba(255, 90, 0, ${falloff * (mouse.hovered ? 0.34 : 0.2)})`;
-              ctx.lineWidth = 0.85;
-              ctx.stroke();
-            }
+            // Pull dot inward toward cursor (gravity well warp)
+            const pull = influence * (mouse.hovered ? 0.42 : 0.34);
+            targetX = d.homeX + dx * pull;
+            targetY = d.homeY + dy * pull;
           }
         }
 
-        // Damping & integration
-        d.vx *= 0.88;
-        d.vy *= 0.88;
+        // Spring physics toward target warped grid position
+        d.vx = (d.vx + (targetX - d.x) * 0.18) * 0.72;
+        d.vy = (d.vy + (targetY - d.y) * 0.18) * 0.72;
         d.x += d.vx;
         d.y += d.vy;
 
-        // Draw dot with subtle glow
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${d.color}, ${d.alpha})`;
-        ctx.fill();
-      }
+        const targetRadius = BASE_RADIUS + influence * (MAX_RADIUS - BASE_RADIUS);
+        d.radius += (targetRadius - d.radius) * 0.22;
 
-      // Draw central precision cursor dot & gravity ring
-      if (mouse.active) {
-        const ringRadius = (mouse.hovered ? 24 : 15) + mouse.pulse * 18;
-        ctx.beginPath();
-        ctx.arc(mouse.smoothX, mouse.smoothY, ringRadius, 0, Math.PI * 2);
-        ctx.strokeStyle = mouse.hovered
-          ? 'rgba(255, 106, 0, 0.75)'
-          : 'rgba(255, 90, 0, 0.48)';
-        ctx.lineWidth = mouse.hovered ? 1.5 : 1;
-        ctx.stroke();
+        if (influence > 0.02) {
+          // Color gradient: subtle cyan/amber outer ring -> vibrant orange-pink core
+          const r = Math.round(90 + influence * 165);
+          const g = Math.round(170 - influence * 80);
+          const b = Math.round(255 - influence * 255);
+          const alpha = 0.16 + influence * 0.84;
 
-        ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#FF6A00';
-        ctx.shadowColor = 'rgba(255, 90, 0, 0.9)';
-        ctx.shadowBlur = 10;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+          if (influence > 0.35) {
+            ctx.shadowColor = `rgba(255, 90, 0, ${influence * 0.75})`;
+            ctx.shadowBlur = 10 * influence;
+          } else {
+            ctx.shadowBlur = 0;
+          }
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        } else {
+          // Dim uniform background grid dot
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.11)';
+          ctx.fill();
+        }
       }
 
       rafId = window.requestAnimationFrame(render);
@@ -240,7 +210,7 @@ export const CustomCursor: React.FC = () => {
         position: 'fixed',
         inset: 0,
         pointerEvents: 'none',
-        zIndex: 9999,
+        zIndex: 9998,
       }}
     />
   );
