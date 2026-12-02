@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { KonohaLogo } from '../components/KonohaLogo';
 import { Home } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 export const NotFoundPage: React.FC = () => {
   return (
@@ -15,6 +16,11 @@ export const NotFoundPage: React.FC = () => {
         padding: '2rem',
       }}
     >
+      <SEO
+        title="404 — Page Not Found | Mohsin Ahmad"
+        description="The requested page could not be found on Mohsin Ahmad's portfolio."
+        noindex={true}
+      />
       <div style={{ maxWidth: '560px' }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
           <KonohaLogo size={64} glow={true} />

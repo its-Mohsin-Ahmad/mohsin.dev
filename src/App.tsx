@@ -18,7 +18,7 @@ export const App: React.FC = () => {
   const [loaderComplete, setLoaderComplete] = useState(false);
 
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL}>
       <LenisProvider>
         {/* Desktop-only subtle glowing pointer follower */}
         <CustomCursor />

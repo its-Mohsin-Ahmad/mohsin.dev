@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { contactInfo } from '../data/navigation';
 import { TextScramble } from '../components/TextScramble';
+import { SEO, SITE_URL } from '../components/SEO';
 import { Code, Layout, Sparkles, ArrowRight, Download, GraduationCap, Award, Globe2, BrainCircuit, Briefcase, FileText, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -100,6 +101,21 @@ export const AboutPage: React.FC = () => {
 
   return (
     <div ref={containerRef} style={{ position: 'relative', overflow: 'hidden' }}>
+      <SEO
+        title="About Mohsin Ahmad — Software Engineering Student & Frontend Developer"
+        description="Learn about Mohsin Ahmad: Software Engineering student at Islamia College Peshawar (CGPA 3.95/4.00), frontend web developer, and Microsoft Power BI & Excel specialist."
+        path="/about"
+        image={`${SITE_URL}/assets/anime/about.png`}
+        type="profile"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE_URL}/about` },
+          ],
+        }}
+      />
       {/* =========================================================================
           SECTION 7.1 & 7.2 — ABOUT HERO & AUTHENTIC CV BIO
           ========================================================================= */}

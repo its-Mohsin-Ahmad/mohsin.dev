@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { contactInfo } from '../data/navigation';
 import { TextScramble } from '../components/TextScramble';
+import { SEO, SITE_URL } from '../components/SEO';
 import { MessageCircle, Mail, Copy, Check, Send, AlertCircle, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 
@@ -98,6 +99,35 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div ref={containerRef} style={{ position: 'relative', overflow: 'hidden' }}>
+      <SEO
+        title="Contact Mohsin Ahmad — Hire Frontend Web Developer"
+        description="Get in touch with Mohsin Ahmad for frontend web development, React projects, UI/UX design, or business intelligence collaborations via email or WhatsApp."
+        path="/contact"
+        image={`${SITE_URL}/assets/anime/home.png`}
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Contact', item: `${SITE_URL}/contact` },
+              ],
+            },
+            {
+              '@type': 'ContactPage',
+              name: 'Contact Mohsin Ahmad',
+              url: `${SITE_URL}/contact`,
+              mainEntity: {
+                '@type': 'Person',
+                name: 'Mohsin Ahmad',
+                email: 'mailto:mohsinahmad0347@gmail.com',
+                telephone: '+923305205409',
+              },
+            },
+          ],
+        }}
+      />
       {/* =========================================================================
           SECTION 10.1 — CONTACT HERO
           ========================================================================= */}

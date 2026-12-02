@@ -1,0 +1,18 @@
+{
+  "name": "Mohsin Ahmad — Creative Web Developer Portfolio",
+  "short_name": "Mohsin.dev",
+  "description": "Portfolio of Mohsin Ahmad — Software Engineering student & Frontend Web Developer crafting modern, responsive React and GSAP web experiences.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "/assets/logo/logo.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

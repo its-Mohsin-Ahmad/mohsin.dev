@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { projectsData } from '../data/projects';
 import { ProjectCard } from '../components/ProjectCard';
 import { TextScramble } from '../components/TextScramble';
+import { SEO, SITE_URL } from '../components/SEO';
 import { ArrowRight, Compass, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -66,6 +67,39 @@ export const ProjectsPage: React.FC = () => {
 
   return (
     <div ref={pageRef} style={{ position: 'relative', overflowX: 'hidden' }}>
+      <SEO
+        title="Projects — Mohsin Ahmad | Web Applications & UI/UX Showcase"
+        description="Explore Mohsin Ahmad's frontend web development projects including BE CAREFUL, SRMS, GTA Supercar Rental, LUNA, INFINITY, VICTORIA, TIME TO FLY, YOU CAN, and PAYBACK."
+        path="/projects"
+        image={`${SITE_URL}/assets/anime/projects.png`}
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
+              ],
+            },
+            {
+              '@type': 'ItemList',
+              name: 'Mohsin Ahmad Portfolio Projects',
+              itemListElement: projectsData.map((project, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                item: {
+                  '@type': 'CreativeWork',
+                  name: `${project.title} — ${project.subtitle}`,
+                  description: project.description,
+                  url: project.liveUrl,
+                  author: { '@type': 'Person', name: 'Mohsin Ahmad' },
+                },
+              })),
+            },
+          ],
+        }}
+      />
       {/* =========================================================================
           SECTION 8.1 — PROJECTS HERO
           ========================================================================= */}

@@ -11,6 +11,7 @@ import { BackgroundParticles } from '../components/BackgroundParticles';
 import { TextScramble } from '../components/TextScramble';
 import { RotatingText } from '../components/RotatingText';
 import { Marquee } from '../components/Marquee';
+import { SEO, SITE_URL } from '../components/SEO';
 import { ArrowRight, MessageCircle, Mail, ChevronDown, Code, Zap, Layers, Download } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -150,6 +151,13 @@ export const HomePage: React.FC = () => {
 
   return (
     <div ref={heroRef} style={{ position: 'relative', overflow: 'hidden' }}>
+      <SEO
+        title="Mohsin Ahmad — Frontend Web Developer & Software Engineering Student"
+        description="Portfolio of Mohsin Ahmad — Software Engineering student at Islamia College Peshawar (CGPA 3.95) and Frontend Web Developer crafting modern, responsive React, JavaScript, and GSAP web experiences."
+        path="/"
+        image={`${SITE_URL}/assets/anime/home.png`}
+        type="profile"
+      />
       {/* =========================================================================
           SECTION 6.1 — CINEMATIC HERO WITH GLASSMORPHISM & PARTICLES
           ========================================================================= */}

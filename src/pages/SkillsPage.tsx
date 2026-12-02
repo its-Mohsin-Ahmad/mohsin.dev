@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { skillsData } from '../data/skills';
 import { TechCard } from '../components/TechCard';
 import { TextScramble } from '../components/TextScramble';
+import { SEO, SITE_URL } from '../components/SEO';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -49,6 +50,20 @@ export const SkillsPage: React.FC = () => {
 
   return (
     <div ref={containerRef} style={{ position: 'relative', overflow: 'hidden' }}>
+      <SEO
+        title="Skills & Tech Stack — Mohsin Ahmad | React, TypeScript, Tailwind & Power BI"
+        description="Technical skills of Mohsin Ahmad: HTML5, CSS3, JavaScript, TypeScript, React, Tailwind CSS, Bootstrap, GSAP, Git, Microsoft Excel, and Power BI."
+        path="/skills"
+        image={`${SITE_URL}/assets/anime/skills.png`}
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Skills', item: `${SITE_URL}/skills` },
+          ],
+        }}
+      />
       {/* =========================================================================
           SECTION 9.1 — SKILLS HERO
           ========================================================================= */}
