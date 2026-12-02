@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import type { Skill } from '../data/skills';
+import { SkillLogo } from './SkillLogos';
 import gsap from 'gsap';
 
 interface TechCardProps {
@@ -100,26 +101,22 @@ export const TechCard: React.FC<TechCardProps> = ({ skill }) => {
             marginBottom: '1.5rem',
           }}
         >
-          {/* Stylized Icon Badge */}
+          {/* Official Skill Brand Logo */}
           <div
             style={{
-              width: '52px',
-              height: '52px',
-              borderRadius: '10px',
+              width: '56px',
+              height: '56px',
+              borderRadius: '12px',
               backgroundColor: `${skill.iconColor}14`,
               border: `1px solid ${skill.iconColor}45`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontFamily: 'var(--font-heading)',
-              fontWeight: 800,
-              fontSize: '1.05rem',
-              color: skill.iconColor,
               boxShadow: `0 8px 20px -4px ${skill.iconColor}30`,
               backdropFilter: 'blur(8px)',
             }}
           >
-            {skill.badge}
+            <SkillLogo id={skill.id} size={32} />
           </div>
 
           {/* Index number */}

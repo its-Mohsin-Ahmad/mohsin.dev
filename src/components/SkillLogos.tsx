@@ -1,0 +1,147 @@
+import React from 'react';
+
+interface SkillLogoProps {
+  id: string;
+  size?: number;
+}
+
+export const SkillLogo: React.FC<SkillLogoProps> = ({ id, size = 30 }) => {
+  switch (id) {
+    case 'html':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="HTML5 logo">
+          <path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z" />
+          <path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z" />
+          <path
+            fill="#EBEBEB"
+            d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"
+          />
+          <path
+            fill="#FFF"
+            d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"
+          />
+        </svg>
+      );
+
+    case 'css':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="CSS3 logo">
+          <path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543z" />
+          <path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354H64.001z" />
+          <path
+            fill="#FFF"
+            d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114H64.001z"
+          />
+          <path
+            fill="#EBEBEB"
+            d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018z"
+          />
+          <path
+            fill="#FFF"
+            d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881z"
+          />
+          <path
+            fill="#EBEBEB"
+            d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711z"
+          />
+        </svg>
+      );
+
+    case 'javascript':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="JavaScript logo">
+          <rect width="120" height="120" x="4" y="4" rx="14" fill="#F7DF1E" />
+          <path
+            fill="#000"
+            d="M71.9 97.6c2.8 4.6 6.4 8 12.8 8 5.4 0 8.8-2.7 8.8-6.4 0-4.5-3.5-6-9.5-8.6l-3.3-1.4c-9.4-4-15.7-9-15.7-19.6 0-9.7 7.4-17.2 19-17.2 8.3 0 14.2 2.9 18.5 10.4l-10.1 6.5c-2.2-4-4.6-5.6-8.4-5.6-3.8 0-6.2 2.4-6.2 5.6 0 3.9 2.4 5.5 8 7.9l3.3 1.4c11.1 4.7 17.3 9.6 17.3 20.5 0 11.7-9.2 18.1-21.5 18.1-12.1 0-19.9-5.8-23.7-13.3l11.2-6.3zm-37.3 1c2.1 3.7 4 6.8 8.6 6.8 4.4 0 7.2-1.7 7.2-8.4V54.2h13.4v43.1c0 13.1-7.7 19.1-18.9 19.1-10.1 0-16-5.2-19-11.5l8.7-6.3z"
+          />
+        </svg>
+      );
+
+    case 'bootstrap':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="Bootstrap logo">
+          <defs>
+            <linearGradient id="bs-grad" x1="16" y1="14" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#9013FE" />
+              <stop offset="1" stopColor="#6610F2" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#bs-grad)"
+            d="M14.5 29.8C14.1 20.3 21.5 12 31.3 12h65.4c9.8 0 17.2 8.3 16.8 17.8-.4 9.1.1 20.9 3.1 30.5 3 9.7 8 15.8 16.4 16.6v8.2c-8.4.8-13.4 6.9-16.4 16.6-3 9.6-3.5 21.4-3.1 30.5.4 9.5-7 17.8-16.8 17.8H31.3c-9.8 0-17.2-8.3-16.8-17.8.4-9.1-.1-20.9-3.1-30.5C8.4 92 3.4 85.9-5 85.1v-8.2C3.4 76.1 8.4 70 11.4 60.3c3-9.6 3.5-21.4 3.1-30.5z"
+            transform="scale(0.86) translate(10, -4)"
+          />
+          <path
+            fill="#FFF"
+            d="M47 36h22.5c10.7 0 17.8 5.4 17.8 14.3 0 6.2-4.4 11.4-10.7 12.7v.3c8.5 1 13.8 6.4 13.8 14.1 0 10.2-7.8 16.6-20.3 16.6H47V36zm11.2 24.3h10.2c6 0 9.6-3 9.6-7.7 0-4.9-3.5-7.4-9.4-7.4H58.2v15.1zm0 24.5h11.3c6.5 0 10.3-3.1 10.3-8.4 0-5.2-3.9-8.1-10.5-8.1H58.2v16.5z"
+          />
+        </svg>
+      );
+
+    case 'tailwind':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="Tailwind CSS logo">
+          <path
+            fill="#38BDF8"
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M64 26c-17.1 0-27.7 8.5-32 25.6 6.4-8.5 13.9-11.7 22.4-9.6 4.9 1.2 8.3 4.7 12.2 8.6C72.8 56.9 79.9 64 96 64c17.1 0 27.7-8.5 32-25.6-6.4 8.5-13.9 11.7-22.4 9.6-4.9-1.2-8.3-4.7-12.2-8.6C87.2 33.1 80.1 26 64 26zM32 64C14.9 64 4.3 72.5 0 89.6c6.4-8.5 13.9-11.7 22.4-9.6 4.9 1.2 8.3 4.7 12.2 8.6C40.8 94.9 47.9 102 64 102c17.1 0 27.7-8.5 32-25.6-6.4 8.5-13.9 11.7-22.4 9.6-4.9-1.2-8.3-4.7-12.2-8.6C55.2 71.1 48.1 64 32 64z"
+          />
+        </svg>
+      );
+
+    case 'react':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="React logo">
+          <circle cx="64" cy="64" r="10.5" fill="#61DAFB" />
+          <g stroke="#61DAFB" strokeWidth="5.5" fill="none">
+            <ellipse cx="64" cy="64" rx="54" ry="20.5" />
+            <ellipse cx="64" cy="64" rx="54" ry="20.5" transform="rotate(60 64 64)" />
+            <ellipse cx="64" cy="64" rx="54" ry="20.5" transform="rotate(120 64 64)" />
+          </g>
+        </svg>
+      );
+
+    case 'firebase':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="Firebase logo">
+          <path
+            fill="#FFA000"
+            d="M27.6 101.6L39 24.4c.5-3.4 4.9-4.4 6.8-1.5l12.4 22.7 31-30.2c2.5-2.4 6.7-.9 7.2 2.5l13.9 83.7-42.6 24.2c-2.6 1.5-5.8 1.5-8.4 0L27.6 101.6z"
+          />
+          <path
+            fill="#F57F17"
+            d="M27.6 101.6L74.5 54.6 58.2 45.6 39 24.4c-.9-2.8-5.1-2-5.7 1.1L27.6 101.6z"
+          />
+          <path
+            fill="#FFCA28"
+            d="M110.3 101.6L96.4 17.9c-.5-3.4-4.7-4.9-7.2-2.5L27.6 101.6l36.7 20.8c2.6 1.5 5.8 1.5 8.4 0l37.6-20.8z"
+          />
+        </svg>
+      );
+
+    case 'supabase':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="Supabase logo">
+          <defs>
+            <linearGradient id="supa-grad" x1="54" y1="68" x2="98" y2="112" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#249361" />
+              <stop offset="1" stopColor="#3ECF8E" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#supa-grad)"
+            d="M73.5 117.7c-3 3.8-9.1 1.7-9.2-3.1l-1-63.7h47.7c8.6 0 13.4 9.9 8.1 16.7L73.5 117.7z"
+          />
+          <path
+            fill="#3ECF8E"
+            d="M54.5 10.3c3-3.8 9.1-1.7 9.2 3.1l.4 63.7H17c-8.6 0-13.4-9.9-8.1-16.7l45.6-50.1z"
+          />
+        </svg>
+      );
+
+    default:
+      return null;
+  }
+};
