@@ -204,7 +204,7 @@ export const SkillsPage: React.FC = () => {
                   lineHeight: 1.6,
                 }}
               >
-                I work with modern technologies to build fast, responsive, and scalable web applications. Here are the 8 core tools and technologies I use to bring ideas to life.
+                I work with modern technologies to build fast, responsive, and scalable web applications. Here are the 9 core tools and technologies I use to bring ideas to life.
               </p>
             </div>
           </div>
@@ -224,15 +224,11 @@ export const SkillsPage: React.FC = () => {
       >
         <div className="container">
           <div
-            className="skills-grid-container"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: '2rem',
-            }}
+            className="skills-grid-container skills-slip-track"
+            data-lenis-prevent
           >
             {skillsData.map((skill) => (
-              <div key={skill.id} className="skills-grid-item">
+              <div key={skill.id} className="skills-grid-item" style={{ flex: '0 0 auto' }}>
                 <TechCard skill={skill} />
               </div>
             ))}

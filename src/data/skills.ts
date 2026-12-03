@@ -89,5 +89,15 @@ export const skillsData: Skill[] = [
     iconColor: '#3ECF8E',
     badge: 'SQL / BaaS',
     progress: 78
+  },
+  {
+    id: 'postgresql',
+    number: '09',
+    name: 'PostgreSQL',
+    description: 'Relational database design, SQL queries, indexing, and scalable data modeling.',
+    category: 'backend',
+    iconColor: '#336791',
+    badge: 'SQL',
+    progress: 82
   }
 ];

@@ -22,8 +22,8 @@ export const TechCard: React.FC<TechCardProps> = ({ skill }) => {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -7;
-    const rotateY = ((x - centerX) / centerX) * 7;
+    const rotateX = ((y - centerY) / centerY) * -6;
+    const rotateY = ((x - centerX) / centerX) * 6;
 
     gsap.to(card, {
       rotateX,
@@ -53,32 +53,31 @@ export const TechCard: React.FC<TechCardProps> = ({ skill }) => {
     });
   };
 
-  const getCategoryLabel = (category: string) => {
-    switch (category) {
-      case 'frontend':
-        return 'FRONTEND & LOGIC';
-      case 'styling':
-        return 'STYLING & LAYOUT';
-      case 'backend':
-        return 'BACKEND & DATA';
-      default:
-        return 'TECH STACK';
-    }
-  };
-
   return (
-    <div style={{ perspective: '1000px', height: '100%' }}>
+    <div
+      style={{
+        perspective: '1000px',
+        flex: '0 0 auto',
+        width: 'clamp(220px, 24vw, 268px)',
+        aspectRatio: '1 / 1',
+        scrollSnapAlign: 'start',
+      }}
+    >
       <div
         ref={cardRef}
+        tabIndex={0}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="card-3d-wrapper glass-hud tech-skill-card"
+        className="card-3d-wrapper glass-hud tech-skill-card skill-square-card"
         style={{
           borderRadius: 'var(--radius-md)',
-          padding: '2rem 1.75rem',
+          padding: '1.5rem',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          width: '100%',
           height: '100%',
           position: 'relative',
           overflow: 'hidden',
@@ -86,116 +85,53 @@ export const TechCard: React.FC<TechCardProps> = ({ skill }) => {
           backdropFilter: 'blur(16px)',
           border: '1px solid rgba(255, 255, 255, 0.08)',
           boxShadow: '0 12px 35px -8px rgba(0, 0, 0, 0.6)',
+          outline: 'none',
         }}
       >
         {/* Subtle Glare Reflection */}
         <div ref={glareRef} className="glass-glare" />
 
-        {/* Top Header: Tech Badge + Number */}
+        {/* Large Brand Logo */}
         <div
-          className="card-3d-layer-float"
+          className="skill-square-logo"
           style={{
             display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            marginBottom: '1.5rem',
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: '1rem',
+            filter: `drop-shadow(0 10px 24px ${skill.iconColor}40)`,
           }}
         >
-          {/* Official Skill Brand Logo */}
-          <div
-            style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: '12px',
-              backgroundColor: `${skill.iconColor}14`,
-              border: `1px solid ${skill.iconColor}45`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: `0 8px 20px -4px ${skill.iconColor}30`,
-              backdropFilter: 'blur(8px)',
-            }}
-          >
-            <SkillLogo id={skill.id} size={32} />
-          </div>
-
-          {/* Index number */}
-          <span
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.35rem',
-              color: 'var(--color-orange-primary)',
-              opacity: 0.85,
-            }}
-          >
-            {skill.number}
-          </span>
+          <SkillLogo id={skill.id} size={76} />
         </div>
 
-        {/* Content Layer */}
-        <div className="card-3d-layer-content" style={{ marginBottom: '1.5rem' }}>
-          <span
-            style={{
-              fontSize: '0.7rem',
-              fontFamily: 'var(--font-heading)',
-              fontWeight: 700,
-              letterSpacing: '0.1em',
-              color: 'var(--color-amber)',
-              textTransform: 'uppercase',
-              display: 'block',
-              marginBottom: '0.4rem',
-            }}
-          >
-            {getCategoryLabel(skill.category)}
-          </span>
-          <h3
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: '1.35rem',
-              fontWeight: 700,
-              color: 'var(--text-primary)',
-              marginBottom: '0.5rem',
-              letterSpacing: '0.01em',
-            }}
-          >
-            {skill.name}
-          </h3>
+        {/* Skill Name */}
+        <h3
+          className="skill-square-name"
+          style={{
+            fontFamily: 'var(--font-heading)',
+            fontSize: '1.25rem',
+            fontWeight: 700,
+            color: 'var(--text-primary)',
+            letterSpacing: '0.02em',
+            margin: 0,
+          }}
+        >
+          {skill.name}
+        </h3>
+
+        {/* Hover Text Reveal Layer */}
+        <div className="skill-square-reveal">
           <p
             style={{
-              fontSize: '0.875rem',
+              fontSize: '0.82rem',
               color: 'var(--text-secondary)',
-              lineHeight: 1.6,
+              lineHeight: 1.5,
+              margin: 0,
             }}
           >
             {skill.description}
           </p>
-        </div>
-
-        {/* Bottom Accent Bar */}
-        <div
-          className="card-3d-layer-base"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            borderTop: '1px solid rgba(255, 255, 255, 0.05)',
-            paddingTop: '0.85rem',
-            fontSize: '0.75rem',
-            fontFamily: 'var(--font-heading)',
-            color: 'var(--text-muted)',
-            letterSpacing: '0.08em',
-          }}
-        >
-          <span style={{ textTransform: 'uppercase' }}>CORE ARSENAL</span>
-          <span
-            style={{
-              width: '6px',
-              height: '6px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--color-orange-primary)',
-              boxShadow: '0 0 8px var(--color-orange-primary)',
-            }}
-          />
         </div>
       </div>
     </div>

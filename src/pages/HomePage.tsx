@@ -115,7 +115,6 @@ export const HomePage: React.FC = () => {
   }, []);
 
   const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 3);
-  const previewSkills = skillsData.slice(0, 4);
 
   return (
     <div ref={heroRef} style={{ position: 'relative', overflow: 'hidden' }}>
@@ -729,13 +728,10 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-              gap: '1.75rem',
-            }}
+            className="skills-slip-track"
+            data-lenis-prevent
           >
-            {previewSkills.map((skill) => (
+            {skillsData.map((skill) => (
               <TechCard key={skill.id} skill={skill} />
             ))}
           </div>

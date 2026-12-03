@@ -490,6 +490,79 @@ button:not(.btn-primary):not(.btn-secondary):hover svg {
   color: #050505 !important;
 }
 
+/* Square Skill Card Hover Text Reveal & Single-Line Slip Scroll Track */
+.skill-square-logo {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-square-name {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.skill-square-reveal {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  opacity: 0;
+  transform: translateY(16px);
+  clip-path: inset(100% 0 0 0);
+  transition: opacity 0.4s ease,
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.skill-square-card:hover .skill-square-logo,
+.skill-square-card:focus-within .skill-square-logo {
+  transform: translateY(-28px) scale(0.76);
+}
+
+.skill-square-card:hover .skill-square-name,
+.skill-square-card:focus-within .skill-square-name {
+  transform: translateY(-32px);
+  color: var(--color-orange-primary);
+}
+
+.skill-square-card:hover .skill-square-reveal,
+.skill-square-card:focus-within .skill-square-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0 0 0 0);
+}
+
+.skills-slip-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0.25rem 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 90, 0, 0.5) rgba(255, 255, 255, 0.05);
+}
+
+.skills-slip-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.skills-slip-track::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+}
+
+.skills-slip-track::-webkit-scrollbar-thumb {
+  background: rgba(255, 90, 0, 0.55);
+  border-radius: 999px;
+}
+
+.skills-slip-track::-webkit-scrollbar-thumb:hover {
+  background: var(--color-orange-primary);
+}
+
 /* Japanese Anime Accents */
 .japanese-vertical {
   writing-mode: vertical-rl;
