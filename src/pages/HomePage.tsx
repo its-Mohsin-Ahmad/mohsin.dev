@@ -193,16 +193,15 @@ export const HomePage: React.FC = () => {
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)',
+              display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              gap: '2.5rem',
+              textAlign: 'center',
+              gap: '1.25rem',
             }}
-            className="hero-grid"
           >
-            {/* Left Column — Content & Giant Typography */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              {/* Status Badge */}
+            {/* Top Status Badge & Label */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', zIndex: 4 }}>
               <div
                 className="hero-badge"
                 style={{
@@ -241,7 +240,6 @@ export const HomePage: React.FC = () => {
                 </span>
               </div>
 
-              {/* Text Scramble Introductory Label */}
               <div className="hero-label-wrap">
                 <TextScramble
                   text="// CREATIVE DEVELOPER & DESIGNER"
@@ -255,37 +253,58 @@ export const HomePage: React.FC = () => {
                   }}
                 />
               </div>
+            </div>
 
-              {/* Main Heading: Oversized Masked MOHSIN AHMAD */}
+            {/* 3D Layered Center Stage: 50vh Heading BEHIND Centered Picture */}
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                minHeight: 'clamp(340px, 56vh, 620px)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0.25rem 0',
+              }}
+            >
+              {/* Background Layer (z-index: 1): Giant 50vh Text */}
               <h1
                 style={{
-                  margin: '0.25rem 0',
-                  lineHeight: 0.9,
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  margin: 0,
+                  lineHeight: 0.82,
                   textTransform: 'uppercase',
                   userSelect: 'none',
+                  pointerEvents: 'none',
+                  zIndex: 1,
                 }}
               >
-                <span className="text-mask-wrapper">
+                <span className="text-mask-wrapper" style={{ width: '100%' }}>
                   <span
                     className="hero-title-mask font-display"
                     style={{
                       display: 'block',
-                      fontSize: 'clamp(4.2rem, 9.8vw, 9.8rem)',
+                      fontSize: 'min(50vh, 22vw)',
                       color: 'var(--color-orange-primary)',
                       letterSpacing: '0.02em',
-                      textShadow: '0 0 45px rgba(255, 90, 0, 0.45)',
+                      textShadow: '0 0 55px rgba(255, 90, 0, 0.45)',
                     }}
                   >
                     MOHSIN
                   </span>
                 </span>
-                <span className="text-mask-wrapper">
+                <span className="text-mask-wrapper" style={{ width: '100%' }}>
                   <span
                     className="hero-title-mask font-display"
                     style={{
                       display: 'block',
-                      fontSize: 'clamp(4.2rem, 9.8vw, 9.8rem)',
-                      color: 'var(--text-primary)',
+                      fontSize: 'min(50vh, 22vw)',
+                      color: 'rgba(245, 245, 245, 0.92)',
                       letterSpacing: '0.02em',
                     }}
                   >
@@ -294,33 +313,87 @@ export const HomePage: React.FC = () => {
                 </span>
               </h1>
 
-              {/* Dynamic Rotating Role Badge */}
+              {/* Foreground Layer (z-index: 3): Centered Character Picture */}
+              <div
+                className="hero-character-col"
+                style={{
+                  position: 'relative',
+                  zIndex: 3,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '100%',
+                  maxWidth: '520px',
+                }}
+              >
+                <div
+                  className="japanese-vertical"
+                  style={{
+                    position: 'absolute',
+                    right: '-1.5rem',
+                    top: '10%',
+                    zIndex: 4,
+                    fontSize: '1rem',
+                  }}
+                >
+                  うずまきナルト // NEVER GIVE UP
+                </div>
+
+                <img
+                  ref={characterRef}
+                  src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
+                  alt="Mohsin Ahmad anime character representation"
+                  style={{
+                    width: 'auto',
+                    maxWidth: '90vw',
+                    maxHeight: 'clamp(320px, 56vh, 600px)',
+                    objectFit: 'contain',
+                    filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 90, 0, 0.45))',
+                    willChange: 'transform',
+                    borderRadius: '24px',
+                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Bottom Content: Role, Description, CTAs & Socials */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '1rem',
+                position: 'relative',
+                zIndex: 4,
+                maxWidth: '720px',
+              }}
+            >
               <div style={{ marginTop: '-0.25rem' }}>
                 <RotatingText />
               </div>
 
-              {/* Supporting Description */}
               <p
                 className="hero-desc"
                 style={{
                   fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
                   color: 'var(--text-secondary)',
-                  maxWidth: '540px',
+                  maxWidth: '560px',
                   lineHeight: 1.6,
                 }}
               >
                 I build modern, responsive, and interactive web experiences with thoughtful design and smooth motion.
               </p>
 
-              {/* CTA Buttons */}
               <div
                 className="hero-cta-group"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   flexWrap: 'wrap',
                   gap: '1rem',
-                  marginTop: '0.5rem',
+                  marginTop: '0.25rem',
                 }}
               >
                 <Link to="/projects" className="btn-primary">
@@ -346,16 +419,16 @@ export const HomePage: React.FC = () => {
                 </a>
               </div>
 
-              {/* Verified Social Links */}
               <div
                 className="hero-badge"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   flexWrap: 'wrap',
                   gap: '1.25rem',
-                  marginTop: '1rem',
-                  paddingTop: '1.25rem',
+                  marginTop: '0.5rem',
+                  paddingTop: '1rem',
                   borderTop: '1px solid rgba(255, 255, 255, 0.08)',
                 }}
               >
@@ -395,60 +468,6 @@ export const HomePage: React.FC = () => {
                   <MessageCircle size={16} />
                   <span>WhatsApp</span>
                 </a>
-              </div>
-            </div>
-
-            {/* Right Column — Anime Character Artwork & Japanese Accent */}
-            <div
-              style={{
-                position: 'relative',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-              className="hero-character-col"
-            >
-              {/* Japanese Vertical Text Accent */}
-              <div
-                className="japanese-vertical"
-                style={{
-                  position: 'absolute',
-                  right: '-1.5rem',
-                  top: '10%',
-                  zIndex: 3,
-                  fontSize: '1rem',
-                }}
-              >
-                うずまきナルト // NEVER GIVE UP
-              </div>
-
-              {/* Character Image with Parallax & Soft Glowing Edges */}
-              <div
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: '850px',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  margin: '0 auto',
-                  padding: '1rem',
-                }}
-              >
-                <img
-                  ref={characterRef}
-                  src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
-                  alt="Mohsin Ahmad anime character representation"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    objectFit: 'contain',
-                    filter: 'drop-shadow(0 0 45px rgba(255, 90, 0, 0.5))',
-                    willChange: 'transform',
-                    borderRadius: '24px',
-                    transform: 'rotate(-2deg)',
-                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                  }}
-                />
               </div>
             </div>
           </div>

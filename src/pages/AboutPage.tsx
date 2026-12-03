@@ -132,41 +132,106 @@ export const AboutPage: React.FC = () => {
         <div className="container">
           <div
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.3fr)',
-              gap: '3rem',
+              display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
+              textAlign: 'center',
+              gap: '1.5rem',
             }}
             className="about-hero-grid"
           >
-            {/* Left Content */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-              <div className="about-hero-elem">
-                <TextScramble
-                  text="// ABOUT ME"
-                  style={{
-                    color: 'var(--color-orange-primary)',
-                    fontSize: '0.85rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.18em',
-                    textTransform: 'uppercase',
-                    display: 'block',
-                  }}
-                />
-              </div>
+            {/* Top Label */}
+            <div className="about-hero-elem" style={{ zIndex: 4 }}>
+              <TextScramble
+                text="// ABOUT ME"
+                style={{
+                  color: 'var(--color-orange-primary)',
+                  fontSize: '0.85rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  display: 'block',
+                }}
+              />
+            </div>
 
+            {/* 3D Layered Center Stage: 50vh Heading BEHIND Centered Picture */}
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                minHeight: 'clamp(320px, 54vh, 580px)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {/* Background Layer (z-index: 1): 50vh Text */}
               <h1
                 className="about-hero-elem font-display"
                 style={{
-                  fontSize: 'clamp(3.5rem, 7vw, 7rem)',
-                  lineHeight: 0.95,
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 'min(50vh, 23vw)',
+                  lineHeight: 0.85,
                   letterSpacing: '0.02em',
                   margin: 0,
+                  zIndex: 1,
+                  userSelect: 'none',
+                  pointerEvents: 'none',
                 }}
               >
-                MOHSIN <span style={{ color: 'var(--color-orange-primary)' }}>AHMAD</span>
+                ABOUT <span style={{ color: 'var(--color-orange-primary)', marginLeft: '0.18em' }}>ME</span>
               </h1>
 
+              {/* Foreground Layer (z-index: 3): Centered Character Art */}
+              <div
+                className="about-character-col"
+                style={{
+                  position: 'relative',
+                  zIndex: 3,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '100%',
+                  maxWidth: '500px',
+                }}
+              >
+                <div
+                  className="japanese-vertical"
+                  style={{
+                    position: 'absolute',
+                    right: '-1.5rem',
+                    top: '15%',
+                    zIndex: 4,
+                  }}
+                >
+                  うずまきナルト // DREAM CODE ACHIEVE
+                </div>
+
+                <img
+                  ref={characterRef}
+                  src={`${import.meta.env.BASE_URL}assets/anime/about.png`}
+                  alt="Mohsin Ahmad illustration"
+                  style={{
+                    width: 'auto',
+                    maxWidth: '90vw',
+                    maxHeight: 'clamp(300px, 52vh, 560px)',
+                    objectFit: 'contain',
+                    filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 90, 0, 0.45))',
+                    willChange: 'transform',
+                    borderRadius: '24px',
+                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Bottom Content: Role, Bio, CTAs & Stats */}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.25rem', maxWidth: '720px', zIndex: 4 }}>
               <div className="about-hero-elem">
                 <span
                   style={{
@@ -178,18 +243,17 @@ export const AboutPage: React.FC = () => {
                     textTransform: 'uppercase',
                   }}
                 >
-                  SOFTWARE ENGINEERING STUDENT • FRONTEND WEB DEVELOPER
+                  MOHSIN AHMAD • SOFTWARE ENGINEERING STUDENT • FRONTEND WEB DEVELOPER
                 </span>
               </div>
 
-              {/* Exact bio from Mohsin's uploaded CV */}
               <p
                 className="about-hero-elem"
                 style={{
                   fontSize: '1.025rem',
                   color: 'var(--text-secondary)',
                   lineHeight: 1.7,
-                  maxWidth: '560px',
+                  maxWidth: '640px',
                 }}
               >
                 Motivated Software Engineering student at <strong style={{ color: '#FFF' }}>Islamia College Peshawar</strong> with a strong academic record (<strong style={{ color: 'var(--color-orange-bright)' }}>CGPA 3.95 / 4.00</strong>) and an active focus on frontend web development, software engineering, and business intelligence.
@@ -201,21 +265,21 @@ export const AboutPage: React.FC = () => {
                   fontSize: '0.925rem',
                   color: 'var(--text-muted)',
                   lineHeight: 1.65,
-                  maxWidth: '560px',
+                  maxWidth: '640px',
                 }}
               >
                 Skilled in HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, React, Microsoft Excel, and Power BI. Dedicated to building responsive, user-friendly web interfaces and interactive data dashboards, eager to apply technical knowledge, creativity, and problem-solving abilities to practical, high-impact projects.
               </p>
 
-              {/* Action Buttons */}
               <div
                 className="about-hero-elem"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   flexWrap: 'wrap',
                   gap: '1rem',
-                  marginTop: '0.5rem',
+                  marginTop: '0.25rem',
                 }}
               >
                 <Link to="/contact" className="btn-primary">
@@ -235,14 +299,15 @@ export const AboutPage: React.FC = () => {
                 </a>
               </div>
 
-              {/* Verified Education & Academic Excellence Badges */}
               <div
                 className="about-hero-elem"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+                  gridTemplateColumns: 'repeat(3, minmax(120px, 1fr))',
                   gap: '1rem',
-                  marginTop: '1.5rem',
+                  width: '100%',
+                  maxWidth: '540px',
+                  marginTop: '1rem',
                   paddingTop: '1.5rem',
                   borderTop: '1px solid rgba(255, 255, 255, 0.08)',
                 }}
@@ -259,57 +324,6 @@ export const AboutPage: React.FC = () => {
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.1rem', color: 'var(--color-orange-primary)' }}>8 Mo+</div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Frontend Dev</div>
                 </div>
-              </div>
-            </div>
-
-            {/* Right Character Art */}
-            <div
-              style={{
-                position: 'relative',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-              className="about-character-col"
-            >
-              <div
-                className="japanese-vertical"
-                style={{
-                  position: 'absolute',
-                  right: '-1.5rem',
-                  top: '15%',
-                  zIndex: 2,
-                }}
-              >
-                うずまきナルト // DREAM CODE ACHIEVE
-              </div>
-
-              <div
-                style={{
-                  position: 'relative',
-                  width: '100%',
-                  maxWidth: '850px',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  margin: '0 auto',
-                  padding: '1rem',
-                }}
-              >
-                <img
-                  ref={characterRef}
-                  src={`${import.meta.env.BASE_URL}assets/anime/about.png`}
-                  alt="Mohsin Ahmad illustration"
-                  style={{
-                    width: '100%',
-                    height: 'auto',
-                    objectFit: 'contain',
-                    filter: 'drop-shadow(0 0 45px rgba(255, 90, 0, 0.5))',
-                    willChange: 'transform',
-                    borderRadius: '24px',
-                    transform: 'rotate(2deg)',
-                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                  }}
-                />
               </div>
             </div>
           </div>

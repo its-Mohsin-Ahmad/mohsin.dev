@@ -115,14 +115,14 @@ export const ProjectsPage: React.FC = () => {
             className="projects-hero-row"
             style={{
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '2rem',
+              textAlign: 'center',
+              gap: '1.5rem',
             }}
           >
-            {/* Heading & Subtitle */}
-            <div style={{ flex: '1 1 0', minWidth: 0, maxWidth: '640px' }}>
+            {/* Top Label */}
+            <div style={{ zIndex: 4 }}>
               <TextScramble
                 text="// SELECTED WORK / 2026"
                 style={{
@@ -132,38 +132,90 @@ export const ProjectsPage: React.FC = () => {
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
                   display: 'block',
-                  marginBottom: '0.5rem',
                 }}
               />
+            </div>
 
+            {/* 3D Layered Center Stage: 50vh Heading BEHIND Centered Picture */}
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                minHeight: 'clamp(300px, 52vh, 560px)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {/* Background Layer (z-index: 1): 50vh Text */}
               <h1
                 className="font-display"
                 style={{
-                  fontSize: 'clamp(3.5rem, 8vw, 7.5rem)',
-                  lineHeight: 0.95,
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 'min(50vh, 21vw)',
+                  lineHeight: 0.85,
                   letterSpacing: '0.02em',
-                  margin: '0.25rem 0',
+                  margin: 0,
+                  zIndex: 1,
+                  userSelect: 'none',
+                  pointerEvents: 'none',
                 }}
               >
-                MY <span style={{ color: 'var(--color-orange-primary)' }}>PROJECTS</span>
+                <span style={{ color: 'var(--color-orange-primary)' }}>PROJECTS</span>
               </h1>
 
+              {/* Foreground Layer (z-index: 3): Centered Character Art */}
+              <div
+                style={{
+                  position: 'relative',
+                  zIndex: 3,
+                  width: '100%',
+                  maxWidth: '480px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  margin: '0 auto',
+                }}
+                className="projects-bust-wrap"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/anime/projects.png`}
+                  alt="Mohsin Ahmad artwork"
+                  style={{
+                    width: 'auto',
+                    maxWidth: '90vw',
+                    maxHeight: 'clamp(280px, 50vh, 540px)',
+                    objectFit: 'contain',
+                    filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 90, 0, 0.45))',
+                    borderRadius: '24px',
+                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Bottom Subtitle & Gallery Controls */}
+            <div style={{ maxWidth: '680px', zIndex: 4 }}>
               <p
                 style={{
                   fontSize: '1.1rem',
                   color: 'var(--text-secondary)',
-                  marginTop: '0.75rem',
                   lineHeight: 1.6,
                 }}
               >
-                A collection of ideas turned into real digital experiences. Explore the seven verified web applications and interfaces below.
+                A collection of ideas turned into real digital experiences. Explore the verified web applications and interfaces below.
               </p>
 
-              {/* Scroll Instruction with Live Project Counter */}
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
+                  flexWrap: 'wrap',
                   gap: '1.25rem',
                   marginTop: '1.5rem',
                 }}
@@ -196,39 +248,9 @@ export const ProjectsPage: React.FC = () => {
                     color: '#FFF',
                   }}
                 >
-                  PROJECT <span style={{ color: 'var(--color-orange-primary)' }}>0{currentIndex}</span> / 07
+                  PROJECT <span style={{ color: 'var(--color-orange-primary)' }}>0{currentIndex}</span> / 0{projectsData.length}
                 </div>
               </div>
-            </div>
-
-            {/* Top Right Anime Character Bust */}
-            <div
-              style={{
-                position: 'relative',
-                width: '100%',
-                maxWidth: '500px',
-                flex: '0 0 auto',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                margin: '0 auto',
-                padding: '1rem',
-              }}
-              className="projects-bust-wrap"
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}assets/anime/projects.png`}
-                alt="Mohsin Ahmad artwork"
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  filter: 'drop-shadow(0 0 45px rgba(255, 90, 0, 0.5))',
-                  borderRadius: '24px',
-                  transform: 'rotate(-2deg)',
-                  transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-                }}
-              />
             </div>
           </div>
         </div>

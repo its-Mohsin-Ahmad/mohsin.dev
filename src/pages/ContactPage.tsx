@@ -139,39 +139,94 @@ export const ContactPage: React.FC = () => {
         }}
       >
         <div className="container">
-          <div style={{ maxWidth: '750px' }}>
-            <TextScramble
-              text="// GET IN TOUCH"
-              style={{
-                color: 'var(--color-orange-primary)',
-                fontSize: '0.85rem',
-                fontWeight: 700,
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                display: 'block',
-                marginBottom: '0.5rem',
-              }}
-            />
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              textAlign: 'center',
+              gap: '1.5rem',
+            }}
+          >
+            <div style={{ zIndex: 4 }}>
+              <TextScramble
+                text="// GET IN TOUCH"
+                style={{
+                  color: 'var(--color-orange-primary)',
+                  fontSize: '0.85rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  display: 'block',
+                }}
+              />
+            </div>
 
-            <h1
-              className="contact-fade-elem font-display"
+            {/* 3D Layered Center Stage: 50vh Heading BEHIND Centered Picture */}
+            <div
               style={{
-                fontSize: 'clamp(3.5rem, 8vw, 7.5rem)',
-                lineHeight: 0.95,
-                letterSpacing: '0.02em',
-                margin: '0.25rem 0',
+                position: 'relative',
+                width: '100%',
+                minHeight: 'clamp(300px, 52vh, 560px)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
               }}
             >
-              LET'S BUILD <span style={{ color: 'var(--color-orange-primary)' }}>SOMETHING GREAT.</span>
-            </h1>
+              <h1
+                className="contact-fade-elem font-display"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 'min(50vh, 23vw)',
+                  lineHeight: 0.85,
+                  letterSpacing: '0.02em',
+                  margin: 0,
+                  zIndex: 1,
+                  userSelect: 'none',
+                  pointerEvents: 'none',
+                }}
+              >
+                <span style={{ color: 'var(--color-orange-primary)' }}>CONTACT</span>
+              </h1>
+
+              <div
+                style={{
+                  position: 'relative',
+                  zIndex: 3,
+                  width: '100%',
+                  maxWidth: '460px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
+                  alt="Mohsin Ahmad illustration"
+                  style={{
+                    width: 'auto',
+                    maxWidth: '90vw',
+                    maxHeight: 'clamp(280px, 50vh, 540px)',
+                    objectFit: 'contain',
+                    filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 90, 0, 0.45))',
+                    borderRadius: '24px',
+                  }}
+                />
+              </div>
+            </div>
 
             <p
               className="contact-fade-elem"
               style={{
                 fontSize: '1.15rem',
                 color: 'var(--text-secondary)',
-                marginTop: '0.75rem',
+                maxWidth: '640px',
                 lineHeight: 1.6,
+                zIndex: 4,
               }}
             >
               Have a project in mind? Let's talk about bringing it to life. Reach out directly via WhatsApp, email, or through the message form below.

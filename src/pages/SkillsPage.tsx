@@ -79,14 +79,14 @@ export const SkillsPage: React.FC = () => {
             className="skills-hero-row"
             style={{
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '2.5rem',
+              textAlign: 'center',
+              gap: '1.5rem',
             }}
           >
-            {/* Left Content */}
-            <div style={{ flex: '1 1 0', minWidth: 0, maxWidth: '640px' }}>
+            {/* Top Label */}
+            <div style={{ zIndex: 4 }}>
               <TextScramble
                 text="// MY SKILLS"
                 style={{
@@ -96,91 +96,114 @@ export const SkillsPage: React.FC = () => {
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
                   display: 'block',
-                  marginBottom: '0.5rem',
                 }}
               />
+            </div>
 
+            {/* 3D Layered Center Stage: 50vh Heading BEHIND Centered Picture */}
+            <div
+              style={{
+                position: 'relative',
+                width: '100%',
+                minHeight: 'clamp(300px, 52vh, 560px)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {/* Background Layer (z-index: 1): 50vh Text */}
               <h1
                 className="skills-hero-elem font-display"
                 style={{
-                  fontSize: 'clamp(3.5rem, 8vw, 7.5rem)',
-                  lineHeight: 0.95,
+                  position: 'absolute',
+                  inset: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 'min(50vh, 28vw)',
+                  lineHeight: 0.85,
                   letterSpacing: '0.02em',
-                  margin: '0.25rem 0',
+                  margin: 0,
+                  color: 'var(--color-orange-primary)',
+                  textShadow: '0 0 55px rgba(255, 90, 0, 0.4)',
+                  zIndex: 1,
+                  userSelect: 'none',
+                  pointerEvents: 'none',
                 }}
               >
                 SKILLS
               </h1>
 
-              <div className="skills-hero-elem">
-                <p
+              {/* Foreground Layer (z-index: 3): Centered Character Art */}
+              <div
+                style={{
+                  position: 'relative',
+                  zIndex: 3,
+                  width: '100%',
+                  maxWidth: '480px',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  margin: '0 auto',
+                }}
+                className="skills-bust-wrap"
+              >
+                <div
                   style={{
+                    position: 'absolute',
+                    top: '-8px',
+                    right: '-8px',
                     fontFamily: 'var(--font-heading)',
-                    fontSize: '1.05rem',
+                    fontSize: '0.75rem',
+                    color: 'var(--color-orange-primary)',
+                    letterSpacing: '0.15em',
                     fontWeight: 700,
-                    letterSpacing: '0.05em',
-                    color: 'var(--color-orange-bright)',
                     textTransform: 'uppercase',
-                    marginBottom: '0.75rem',
+                    zIndex: 4,
                   }}
                 >
-                  TOOLS I USE TO TURN IDEAS INTO BEAUTIFUL DIGITAL EXPERIENCES.
-                </p>
-                <p
+                  BETTER TOOLS // BIGGER DREAMS
+                </div>
+                <img
+                  src={`${import.meta.env.BASE_URL}assets/anime/skills.png`}
+                  alt="Mohsin Ahmad skills artwork"
                   style={{
-                    fontSize: '1rem',
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.6,
+                    width: 'auto',
+                    maxWidth: '90vw',
+                    maxHeight: 'clamp(280px, 50vh, 540px)',
+                    objectFit: 'contain',
+                    filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 90, 0, 0.45))',
+                    borderRadius: '24px',
+                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                   }}
-                >
-                  I work with modern technologies to build fast, responsive, and scalable web applications. Here are the 8 core tools and technologies I use to bring ideas to life.
-                </p>
+                />
               </div>
             </div>
 
-            {/* Right Character Art */}
-            <div
-              style={{
-                position: 'relative',
-                width: '100%',
-                maxWidth: '500px',
-                flex: '0 0 auto',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                margin: '0 auto',
-                padding: '1rem',
-              }}
-              className="skills-bust-wrap"
-            >
-              <div
+            {/* Bottom Content */}
+            <div className="skills-hero-elem" style={{ maxWidth: '660px', zIndex: 4 }}>
+              <p
                 style={{
-                  position: 'absolute',
-                  top: '-10px',
-                  right: '-10px',
                   fontFamily: 'var(--font-heading)',
-                  fontSize: '0.75rem',
-                  color: 'var(--color-orange-primary)',
-                  letterSpacing: '0.15em',
+                  fontSize: '1.05rem',
                   fontWeight: 700,
+                  letterSpacing: '0.05em',
+                  color: 'var(--color-orange-bright)',
                   textTransform: 'uppercase',
+                  marginBottom: '0.75rem',
                 }}
               >
-                BETTER TOOLS // BIGGER DREAMS
-              </div>
-              <img
-                src={`${import.meta.env.BASE_URL}assets/anime/skills.png`}
-                alt="Mohsin Ahmad skills artwork"
+                TOOLS I USE TO TURN IDEAS INTO BEAUTIFUL DIGITAL EXPERIENCES.
+              </p>
+              <p
                 style={{
-                  width: '100%',
-                  height: 'auto',
-                  objectFit: 'contain',
-                  filter: 'drop-shadow(0 0 45px rgba(255, 90, 0, 0.5))',
-                  borderRadius: '24px',
-                  transform: 'rotate(-2deg)',
-                  transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                  fontSize: '1rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: 1.6,
                 }}
-              />
+              >
+                I work with modern technologies to build fast, responsive, and scalable web applications. Here are the 8 core tools and technologies I use to bring ideas to life.
+              </p>
             </div>
           </div>
         </div>
