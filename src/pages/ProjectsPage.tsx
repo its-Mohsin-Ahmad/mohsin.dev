@@ -70,7 +70,7 @@ export const ProjectsPage: React.FC = () => {
     <div ref={pageRef} style={{ position: 'relative', overflowX: 'hidden' }}>
       <SEO
         title="Projects — Mohsin Ahmad | Web Applications & UI/UX Showcase"
-        description="Explore Mohsin Ahmad's frontend web development projects including BE CAREFUL, SRMS, GTA Supercar Rental, LUNA, INFINITY, VICTORIA, TIME TO FLY, YOU CAN, and PAYBACK."
+        description="Explore Mohsin Ahmad's frontend and full-stack web development projects including BE CAREFUL, SRMS, GTA Supercar Rental, LUNA, INFINITY, VICTORIA, TIME TO FLY, YOU CAN, PAYBACK, MONSTER ENERGIES, NOTESHARE, and PESHAWARS."
         path="/projects"
         image={`${SITE_URL}/assets/anime/projects.png`}
         structuredData={{
@@ -213,7 +213,7 @@ export const ProjectsPage: React.FC = () => {
                   color: 'var(--text-secondary)',
                 }}
               >
-                A collection of ideas turned into <InlinePill variant="orange" icon="✦">real digital experiences.</InlinePill> Explore <InlinePill variant="blue" icon="⌘">9 live projects</InlinePill> crafted with modern UI and <InlinePill variant="light">clean code.</InlinePill>
+                A collection of ideas turned into <InlinePill variant="orange" icon="✦">real digital experiences.</InlinePill> Explore <InlinePill variant="blue" icon="⌘">12 live projects</InlinePill> crafted with modern UI and <InlinePill variant="light">clean code.</InlinePill>
               </RevealParagraph>
 
               <div
@@ -254,7 +254,7 @@ export const ProjectsPage: React.FC = () => {
                     color: '#FFF',
                   }}
                 >
-                  PROJECT <span style={{ color: 'var(--color-orange-primary)' }}>0{currentIndex}</span> / 0{projectsData.length}
+                  PROJECT <span style={{ color: 'var(--color-orange-primary)' }}>{String(currentIndex).padStart(2, '0')}</span> / {String(projectsData.length).padStart(2, '0')}
                 </div>
               </div>
             </div>

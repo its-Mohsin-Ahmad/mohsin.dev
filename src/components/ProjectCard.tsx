@@ -84,6 +84,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, layout = 'gri
         {/* Soft Glare Highlight */}
         <div ref={glareRef} className="glass-glare" />
 
+        {/* Liquid Fill Glass Hover Wave Overlay */}
+        <div className="project-liquid-glass" aria-hidden="true" />
+
         {/* Top Media Container */}
         <div
           className="card-3d-layer-base"

@@ -119,5 +119,41 @@ export const projectsData: Project[] = [
     image: `${import.meta.env.BASE_URL}assets/projects/payback.png`,
     tags: ['Fintech', 'Rewards', 'Cashback', 'Web App'],
     featured: false
+  },
+  {
+    id: 'monster-energies',
+    number: '10',
+    title: 'MONSTER ENERGIES',
+    subtitle: 'Dynamic Beverage Brand Showcase',
+    category: 'BRAND / E-COMMERCE',
+    description: 'An energetic, high-contrast product showcase featuring bold motion, flavor highlights, and interactive brand storytelling.',
+    liveUrl: 'https://monsterenergeis.vercel.app/',
+    image: `${import.meta.env.BASE_URL}assets/projects/monster-energies.svg`,
+    tags: ['Brand UI', 'Product Showcase', 'Motion', 'Responsive'],
+    featured: false
+  },
+  {
+    id: 'noteshare',
+    number: '11',
+    title: 'NOTESHARE',
+    subtitle: 'Collaborative Notes & Study Platform',
+    category: 'SAAS / COLLABORATION',
+    description: 'A modern note-sharing web application enabling students and teams to organize, publish, and discover study resources effortlessly.',
+    liveUrl: 'https://noteshare-gamma.vercel.app/',
+    image: `${import.meta.env.BASE_URL}assets/projects/noteshare.svg`,
+    tags: ['React', 'Notes App', 'Collaboration', 'Web App'],
+    featured: false
+  },
+  {
+    id: 'peshawars',
+    number: '12',
+    title: 'PESHAWARS',
+    subtitle: 'City Portal & Local Directory',
+    category: 'CITY PORTAL / DIRECTORY',
+    description: 'A digital hub connecting users with Peshawar local listings, culture, services, and community highlights.',
+    liveUrl: 'https://peshawars.com/',
+    image: `${import.meta.env.BASE_URL}assets/projects/peshawars.svg`,
+    tags: ['Directory', 'Web Platform', 'UI/UX', 'Community'],
+    featured: false
   }
 ];
