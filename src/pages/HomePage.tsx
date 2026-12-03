@@ -255,19 +255,19 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* 3D Layered Center Stage: 50vh Heading BEHIND Centered Picture */}
+            {/* 3D Layered Center Stage: Full-Visibility 50vh Heading BEHIND Large Centered Picture */}
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: 'clamp(340px, 56vh, 620px)',
+                minHeight: 'clamp(430px, 72vh, 780px)',
                 display: 'flex',
-                alignItems: 'center',
+                alignItems: 'flex-end',
                 justifyContent: 'center',
                 margin: '0.25rem 0',
               }}
             >
-              {/* Background Layer (z-index: 1): Giant 50vh Text */}
+              {/* Background Layer (z-index: 1): Giant 50vh Text (Fully Visible, No Clipping) */}
               <h1
                 style={{
                   position: 'absolute',
@@ -277,19 +277,20 @@ export const HomePage: React.FC = () => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   margin: 0,
-                  lineHeight: 0.82,
+                  lineHeight: 0.96,
                   textTransform: 'uppercase',
                   userSelect: 'none',
                   pointerEvents: 'none',
                   zIndex: 1,
                 }}
               >
-                <span className="text-mask-wrapper" style={{ width: '100%' }}>
+                <span className="text-mask-wrapper" style={{ width: '100%', overflow: 'visible', padding: '0.02em 0' }}>
                   <span
                     className="hero-title-mask font-display"
                     style={{
                       display: 'block',
-                      fontSize: 'min(50vh, 22vw)',
+                      fontSize: 'min(36vh, 21vw)',
+                      lineHeight: 0.96,
                       color: 'var(--color-orange-primary)',
                       letterSpacing: '0.02em',
                       textShadow: '0 0 55px rgba(255, 90, 0, 0.45)',
@@ -298,13 +299,14 @@ export const HomePage: React.FC = () => {
                     MOHSIN
                   </span>
                 </span>
-                <span className="text-mask-wrapper" style={{ width: '100%' }}>
+                <span className="text-mask-wrapper" style={{ width: '100%', overflow: 'visible', padding: '0.02em 0' }}>
                   <span
                     className="hero-title-mask font-display"
                     style={{
                       display: 'block',
-                      fontSize: 'min(50vh, 22vw)',
-                      color: 'rgba(245, 245, 245, 0.92)',
+                      fontSize: 'min(36vh, 21vw)',
+                      lineHeight: 0.96,
+                      color: 'rgba(245, 245, 245, 0.95)',
                       letterSpacing: '0.02em',
                     }}
                   >
@@ -313,7 +315,21 @@ export const HomePage: React.FC = () => {
                 </span>
               </h1>
 
-              {/* Foreground Layer (z-index: 3): Centered Character Picture */}
+              {/* Japanese Vertical Text Accent on Outer Edge */}
+              <div
+                className="japanese-vertical"
+                style={{
+                  position: 'absolute',
+                  right: '0',
+                  top: '12%',
+                  zIndex: 2,
+                  fontSize: '0.95rem',
+                }}
+              >
+                うずまきナルト // NEVER GIVE UP
+              </div>
+
+              {/* Foreground Layer (z-index: 3): Large Centered Portrait */}
               <div
                 className="hero-character-col"
                 style={{
@@ -321,36 +337,22 @@ export const HomePage: React.FC = () => {
                   zIndex: 3,
                   display: 'flex',
                   justifyContent: 'center',
-                  alignItems: 'center',
+                  alignItems: 'flex-end',
                   width: '100%',
-                  maxWidth: '520px',
+                  maxWidth: '680px',
                 }}
               >
-                <div
-                  className="japanese-vertical"
-                  style={{
-                    position: 'absolute',
-                    right: '-1.5rem',
-                    top: '10%',
-                    zIndex: 4,
-                    fontSize: '1rem',
-                  }}
-                >
-                  うずまきナルト // NEVER GIVE UP
-                </div>
-
                 <img
                   ref={characterRef}
                   src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
-                  alt="Mohsin Ahmad anime character representation"
+                  alt="Mohsin Ahmad portrait"
                   style={{
                     width: 'auto',
-                    maxWidth: '90vw',
-                    maxHeight: 'clamp(320px, 56vh, 600px)',
+                    maxWidth: '92vw',
+                    maxHeight: 'clamp(420px, 72vh, 760px)',
                     objectFit: 'contain',
-                    filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 90, 0, 0.45))',
+                    filter: 'drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 42px rgba(255, 90, 0, 0.38))',
                     willChange: 'transform',
-                    borderRadius: '24px',
                     transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                   }}
                 />
