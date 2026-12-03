@@ -128,7 +128,7 @@ export const projectsData: Project[] = [
     category: 'BRAND / E-COMMERCE',
     description: 'An energetic, high-contrast product showcase featuring bold motion, flavor highlights, and interactive brand storytelling.',
     liveUrl: 'https://monsterenergeis.vercel.app/',
-    image: `${import.meta.env.BASE_URL}assets/projects/monster-energies.svg`,
+    image: `${import.meta.env.BASE_URL}assets/projects/monster-energies.jpg`,
     tags: ['Brand UI', 'Product Showcase', 'Motion', 'Responsive'],
     featured: false
   },
@@ -136,24 +136,24 @@ export const projectsData: Project[] = [
     id: 'noteshare',
     number: '11',
     title: 'NOTESHARE',
-    subtitle: 'Collaborative Notes & Study Platform',
-    category: 'SAAS / COLLABORATION',
-    description: 'A modern note-sharing web application enabling students and teams to organize, publish, and discover study resources effortlessly.',
+    subtitle: 'University Resource & Notes Platform',
+    category: 'EDTECH / COLLABORATION',
+    description: 'A modern university resource platform enabling students to explore verified notes, past papers, lecture materials, and subjects in one place.',
     liveUrl: 'https://noteshare-gamma.vercel.app/',
-    image: `${import.meta.env.BASE_URL}assets/projects/noteshare.svg`,
-    tags: ['React', 'Notes App', 'Collaboration', 'Web App'],
+    image: `${import.meta.env.BASE_URL}assets/projects/noteshare.jpg`,
+    tags: ['React', 'Notes App', 'University', 'Web App'],
     featured: false
   },
   {
     id: 'peshawars',
     number: '12',
     title: 'PESHAWARS',
-    subtitle: 'City Portal & Local Directory',
-    category: 'CITY PORTAL / DIRECTORY',
-    description: 'A digital hub connecting users with Peshawar local listings, culture, services, and community highlights.',
+    subtitle: 'Real Estate & Property Platform',
+    category: 'REAL ESTATE',
+    description: 'A modern real estate portal for Peshawar helping users buy, sell, and invest in properties with location, type, and price filtering.',
     liveUrl: 'https://peshawars.com/',
-    image: `${import.meta.env.BASE_URL}assets/projects/peshawars.svg`,
-    tags: ['Directory', 'Web Platform', 'UI/UX', 'Community'],
+    image: `${import.meta.env.BASE_URL}assets/projects/peshawars.jpg`,
+    tags: ['Real Estate', 'Property Search', 'UI/UX', 'Web Platform'],
     featured: false
   }
 ];
