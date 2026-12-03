@@ -26,20 +26,6 @@ export const AboutPage: React.FC = () => {
         { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out' }
       );
 
-      // Character scroll parallax
-      if (characterRef.current) {
-        gsap.to(characterRef.current, {
-          y: 60,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.about-hero-grid',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.5,
-          },
-        });
-      }
-
       // What I Do Glass Cards 3D entrance
       gsap.fromTo(
         '.what-i-do-card',
@@ -155,14 +141,14 @@ export const AboutPage: React.FC = () => {
               />
             </div>
 
-            {/* 3D Layered Center Stage: 50vh Heading BEHIND Centered Picture */}
+            {/* 3D Layered Center Stage: 50vh Heading BEHIND Large Centered Picture */}
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: 'clamp(320px, 54vh, 580px)',
+                minHeight: 'clamp(440px, 72vh, 800px)',
                 display: 'flex',
-                alignItems: 'center',
+                alignItems: 'flex-end',
                 justifyContent: 'center',
               }}
             >
@@ -175,19 +161,20 @@ export const AboutPage: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: 'min(50vh, 23vw)',
-                  lineHeight: 0.85,
+                  fontSize: 'min(50vh, 21vw)',
+                  lineHeight: 0.96,
                   letterSpacing: '0.02em',
                   margin: 0,
                   zIndex: 1,
                   userSelect: 'none',
                   pointerEvents: 'none',
+                  whiteSpace: 'nowrap',
                 }}
               >
                 ABOUT <span style={{ color: 'var(--color-orange-primary)', marginLeft: '0.18em' }}>ME</span>
               </h1>
 
-              {/* Foreground Layer (z-index: 3): Centered Character Art */}
+              {/* Foreground Layer (z-index: 3): Large Centered Character Art */}
               <div
                 className="about-character-col"
                 style={{
@@ -195,9 +182,9 @@ export const AboutPage: React.FC = () => {
                   zIndex: 3,
                   display: 'flex',
                   justifyContent: 'center',
-                  alignItems: 'center',
+                  alignItems: 'flex-end',
                   width: '100%',
-                  maxWidth: '500px',
+                  maxWidth: '760px',
                 }}
               >
                 <div
@@ -217,14 +204,14 @@ export const AboutPage: React.FC = () => {
                   src={`${import.meta.env.BASE_URL}assets/anime/about.png`}
                   alt="Mohsin Ahmad illustration"
                   style={{
+                    display: 'block',
                     width: 'auto',
-                    maxWidth: '90vw',
-                    maxHeight: 'clamp(300px, 52vh, 560px)',
+                    maxWidth: '94vw',
+                    height: 'clamp(420px, 72vh, 780px)',
                     objectFit: 'contain',
-                    filter: 'drop-shadow(0 25px 50px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 40px rgba(255, 90, 0, 0.45))',
-                    willChange: 'transform',
+                    objectPosition: 'bottom center',
+                    filter: 'drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 42px rgba(255, 90, 0, 0.45))',
                     borderRadius: '24px',
-                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                   }}
                 />
               </div>

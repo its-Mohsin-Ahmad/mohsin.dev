@@ -235,13 +235,12 @@ export const HomePage: React.FC = () => {
                 margin: '0.25rem 0',
               }}
             >
-              {/* Background Layer (z-index: 1): Giant 50vh Text (Fully Visible, No Clipping) */}
+              {/* Background Layer (z-index: 1): Giant Single-Line Text (Fully Visible, No Clipping) */}
               <h1
                 style={{
                   position: 'absolute',
                   inset: 0,
                   display: 'flex',
-                  flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
                   margin: 0,
@@ -252,33 +251,30 @@ export const HomePage: React.FC = () => {
                   zIndex: 1,
                 }}
               >
-                <span className="text-mask-wrapper" style={{ width: '100%', overflow: 'visible', padding: '0.02em 0' }}>
+                <span
+                  className="text-mask-wrapper"
+                  style={{
+                    width: '100%',
+                    overflow: 'visible',
+                    padding: '0.02em 0',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
                   <span
                     className="hero-title-mask font-display"
                     style={{
-                      display: 'block',
-                      fontSize: 'min(42vh, 22vw)',
+                      display: 'inline-block',
+                      whiteSpace: 'nowrap',
+                      fontSize: 'min(42vh, 14.5vw)',
                       lineHeight: 0.96,
-                      color: 'var(--color-orange-primary)',
                       letterSpacing: '0.02em',
-                      textShadow: '0 0 55px rgba(255, 90, 0, 0.45)',
+                      textShadow: '0 0 55px rgba(255, 90, 0, 0.35)',
                     }}
                   >
-                    MOHSIN
-                  </span>
-                </span>
-                <span className="text-mask-wrapper" style={{ width: '100%', overflow: 'visible', padding: '0.02em 0' }}>
-                  <span
-                    className="hero-title-mask font-display"
-                    style={{
-                      display: 'block',
-                      fontSize: 'min(42vh, 22vw)',
-                      lineHeight: 0.96,
-                      color: 'rgba(245, 245, 245, 0.95)',
-                      letterSpacing: '0.02em',
-                    }}
-                  >
-                    AHMAD
+                    <span style={{ color: 'var(--color-orange-primary)' }}>MOHSIN</span>{' '}
+                    <span style={{ color: 'rgba(245, 245, 245, 0.95)' }}>AHMAD</span>
                   </span>
                 </span>
               </h1>
