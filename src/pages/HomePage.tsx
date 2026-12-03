@@ -27,23 +27,6 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Mouse Parallax for Anime Character on Desktop
-    const handleMouseMove = (e: MouseEvent) => {
-      if (prefersReducedMotion || !characterRef.current || window.innerWidth < 1024) return;
-      const { clientX, clientY } = e;
-      const xPercent = (clientX / window.innerWidth - 0.5) * 22;
-      const yPercent = (clientY / window.innerHeight - 0.5) * 16;
-
-      gsap.to(characterRef.current, {
-        x: xPercent,
-        y: yPercent,
-        duration: 0.8,
-        ease: 'power1.out',
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-
     // GSAP Hero Entrance Timeline with Masked Text Reveals
     const ctx = gsap.context(() => {
       if (!prefersReducedMotion) {
@@ -80,24 +63,10 @@ export const HomePage: React.FC = () => {
           )
           .fromTo(
             characterRef.current,
-            { opacity: 0, scale: 0.92, y: 25 },
-            { opacity: 1, scale: 1, y: 0, duration: 1.2, ease: 'power2.out' },
+            { opacity: 0, scale: 0.96 },
+            { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' },
             0.2
           );
-
-        // Character scroll parallax
-        if (characterRef.current) {
-          gsap.to(characterRef.current, {
-            y: 80,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 1.5,
-            },
-          });
-        }
 
         // ScrollTrigger reveal for Introduction section
         if (introRef.current) {
@@ -141,7 +110,6 @@ export const HomePage: React.FC = () => {
     }, heroRef);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
       ctx.revert();
     };
   }, []);
@@ -255,12 +223,12 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* 3D Layered Center Stage: Full-Visibility 50vh Heading BEHIND Large Centered Picture */}
+            {/* 3D Layered Center Stage: Full-Visibility 50vh Heading BEHIND Large Anchored Portrait */}
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: 'clamp(430px, 72vh, 780px)',
+                minHeight: 'clamp(480px, 78vh, 860px)',
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
@@ -289,7 +257,7 @@ export const HomePage: React.FC = () => {
                     className="hero-title-mask font-display"
                     style={{
                       display: 'block',
-                      fontSize: 'min(36vh, 21vw)',
+                      fontSize: 'min(42vh, 22vw)',
                       lineHeight: 0.96,
                       color: 'var(--color-orange-primary)',
                       letterSpacing: '0.02em',
@@ -304,7 +272,7 @@ export const HomePage: React.FC = () => {
                     className="hero-title-mask font-display"
                     style={{
                       display: 'block',
-                      fontSize: 'min(36vh, 21vw)',
+                      fontSize: 'min(42vh, 22vw)',
                       lineHeight: 0.96,
                       color: 'rgba(245, 245, 245, 0.95)',
                       letterSpacing: '0.02em',
@@ -329,7 +297,7 @@ export const HomePage: React.FC = () => {
                 うずまきナルト // NEVER GIVE UP
               </div>
 
-              {/* Foreground Layer (z-index: 3): Large Centered Portrait */}
+              {/* Foreground Layer (z-index: 3): Large Anchored Centered Portrait */}
               <div
                 className="hero-character-col"
                 style={{
@@ -339,7 +307,7 @@ export const HomePage: React.FC = () => {
                   justifyContent: 'center',
                   alignItems: 'flex-end',
                   width: '100%',
-                  maxWidth: '680px',
+                  maxWidth: '820px',
                 }}
               >
                 <img
@@ -347,13 +315,13 @@ export const HomePage: React.FC = () => {
                   src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
                   alt="Mohsin Ahmad portrait"
                   style={{
+                    display: 'block',
                     width: 'auto',
-                    maxWidth: '92vw',
-                    maxHeight: 'clamp(420px, 72vh, 760px)',
+                    maxWidth: '94vw',
+                    height: 'clamp(460px, 78vh, 840px)',
                     objectFit: 'contain',
+                    objectPosition: 'bottom center',
                     filter: 'drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 42px rgba(255, 90, 0, 0.38))',
-                    willChange: 'transform',
-                    transition: 'transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                   }}
                 />
               </div>
