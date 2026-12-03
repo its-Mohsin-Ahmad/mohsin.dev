@@ -678,6 +678,73 @@ button:not(.btn-primary):not(.btn-secondary):not(.mbn-tab):hover svg {
   box-shadow: 0 20px 50px -10px rgba(255, 90, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
+/* Square Project Card Hover Text Reveal & Leftward Auto-Scroll */
+.project-square-card:hover .project-thumb-img,
+.project-square-card:focus-within .project-thumb-img {
+  transform: scale(1.07);
+}
+
+.project-square-name {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+.project-square-reveal {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.25rem;
+  opacity: 0;
+  transform: translateY(16px);
+  clip-path: inset(100% 0 0 0);
+  transition: opacity 0.4s ease,
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.project-square-card:hover .project-square-name,
+.project-square-card:focus-within .project-square-name {
+  transform: translateY(-84px);
+  color: var(--color-orange-primary);
+}
+
+.project-square-card:hover .project-square-reveal,
+.project-square-card:focus-within .project-square-reveal {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0 0 0 0);
+}
+
+.projects-auto-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.75rem 0 1.25rem;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.projects-auto-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 1.75rem;
+  width: max-content;
+  animation: skillsScrollLeft 48s linear infinite;
+  will-change: transform;
+}
+
+.projects-auto-marquee:hover .projects-auto-track,
+.projects-auto-marquee:focus-within .projects-auto-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-auto-track {
+    animation: none !important;
+  }
+}
+
 /* Japanese Anime Accents */
 .japanese-vertical {
   writing-mode: vertical-rl;

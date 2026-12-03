@@ -116,8 +116,6 @@ export const HomePage: React.FC = () => {
     };
   }, []);
 
-  const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 3);
-
   return (
     <div ref={heroRef} style={{ position: 'relative', overflow: 'hidden' }}>
       <SEO
@@ -655,19 +653,15 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          {/* Featured Cards Grid with 3D Tilt */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '2.25rem',
-            }}
-          >
-            {featuredProjects.map((project) => (
-              <div key={project.id} className="featured-card-wrap">
-                <ProjectCard project={project} layout="grid" />
-              </div>
-            ))}
+          {/* Square Project Cards Auto-Scrolling Left */}
+          <div className="projects-auto-marquee">
+            <div className="projects-auto-track">
+              {[...projectsData, ...projectsData].map((project, idx) => (
+                <div key={`${project.id}-${idx}`} className="featured-card-wrap" style={{ flex: '0 0 auto' }}>
+                  <ProjectCard project={project} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

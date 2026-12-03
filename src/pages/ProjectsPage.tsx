@@ -1,70 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { projectsData } from '../data/projects';
 import { ProjectCard } from '../components/ProjectCard';
 import { TextScramble } from '../components/TextScramble';
 import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
-import { ArrowRight, Compass, ChevronRight } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { ArrowRight, Compass } from 'lucide-react';
 
 export const ProjectsPage: React.FC = () => {
   const pageRef = useRef<HTMLDivElement>(null);
-  const gallerySectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [currentIndex, setCurrentIndex] = useState(1);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const mm = gsap.matchMedia();
-
-    // Desktop Horizontal Scroll Pinning (>= 1025px)
-    mm.add('(min-width: 1025px)', () => {
-      if (!gallerySectionRef.current || !trackRef.current) return;
-
-      const track = trackRef.current;
-      const getScrollDistance = () => track.scrollWidth - window.innerWidth + 120;
-
-      const trigger = ScrollTrigger.create({
-        trigger: gallerySectionRef.current,
-        start: 'top top',
-        end: () => `+=${getScrollDistance()}`,
-        pin: true,
-        scrub: 1.1,
-        invalidateOnRefresh: true,
-        anticipatePin: 1,
-        onUpdate: (self) => {
-          setScrollProgress(self.progress);
-          // Calculate project index (1 to 7) based on scroll progress
-          const index = Math.min(projectsData.length, Math.max(1, Math.round(self.progress * (projectsData.length - 1)) + 1));
-          setCurrentIndex(index);
-
-          if (progressBarRef.current) {
-            progressBarRef.current.style.width = `${Math.max(10, self.progress * 100)}%`;
-          }
-        },
-        animation: gsap.to(track, {
-          x: () => -getScrollDistance(),
-          ease: 'none',
-        }),
-      });
-
-      return () => {
-        trigger.kill();
-      };
-    });
-
-    return () => {
-      mm.revert();
-    };
-  }, []);
 
   return (
     <div ref={pageRef} style={{ position: 'relative', overflowX: 'hidden' }}>
@@ -242,7 +186,7 @@ export const ProjectsPage: React.FC = () => {
                   }}
                 >
                   <Compass size={16} />
-                  <span>SCROLL DOWN TO EXPLORE GALLERY</span>
+                  <span>HOVER ANY CARD TO REVEAL DETAILS</span>
                 </div>
 
                 <div
@@ -254,7 +198,7 @@ export const ProjectsPage: React.FC = () => {
                     color: '#FFF',
                   }}
                 >
-                  PROJECT <span style={{ color: 'var(--color-orange-primary)' }}>{String(currentIndex).padStart(2, '0')}</span> / {String(projectsData.length).padStart(2, '0')}
+                  TOTAL <span style={{ color: 'var(--color-orange-primary)' }}>{String(projectsData.length).padStart(2, '0')}</span> PROJECTS
                 </div>
               </div>
             </div>
@@ -263,104 +207,24 @@ export const ProjectsPage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 8.4 — HORIZONTAL PINNED GALLERY (DESKTOP) & GRID (MOBILE)
+          SECTION 8.4 — LEFTWARD AUTO-SCROLLING SQUARE PROJECT GALLERY
           ========================================================================= */}
       <section
-        ref={gallerySectionRef}
-        className="projects-gallery-section"
+        className="projects-gallery-section section-spacing"
         style={{
           position: 'relative',
-          paddingTop: '2.5rem',
-          paddingBottom: '3.5rem',
           backgroundColor: 'var(--bg-secondary)',
           borderTop: '1px solid var(--border-default)',
           borderBottom: '1px solid var(--border-default)',
-          minHeight: '80vh',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
         }}
       >
-        {/* Track Container */}
-        <div style={{ overflow: 'hidden', width: '100%' }}>
-          <div
-            ref={trackRef}
-            className="projects-track"
-            style={{
-              display: 'flex',
-              gap: '2.5rem',
-              paddingLeft: 'clamp(1.5rem, 6vw, 5rem)',
-              paddingRight: 'clamp(1.5rem, 6vw, 5rem)',
-              willChange: 'transform',
-            }}
-          >
-            {projectsData.map((project) => (
-              <ProjectCard key={project.id} project={project} layout="horizontal" />
-            ))}
-          </div>
-        </div>
-
-        {/* Desktop Progress Bar & Instruction Bar */}
-        <div
-          className="gallery-progress-bar-container"
-          style={{
-            marginTop: '3rem',
-            paddingLeft: 'clamp(1.5rem, 6vw, 5rem)',
-            paddingRight: 'clamp(1.5rem, 6vw, 5rem)',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginBottom: '0.75rem',
-              fontFamily: 'var(--font-heading)',
-              fontSize: '0.75rem',
-              color: 'var(--text-muted)',
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-            }}
-          >
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <span>PROJECT SHOWCASE</span>
-              <span style={{ color: 'var(--color-orange-primary)', fontWeight: 700 }}>
-                [0{currentIndex} / 07]
-              </span>
-            </span>
-            <span style={{ color: 'var(--color-orange-primary)', fontWeight: 600 }}>
-              {Math.round(scrollProgress * 100)}%
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-              <span>DRAG / SCROLL TO EXPLORE</span>
-              <ChevronRight size={14} color="var(--color-orange-primary)" />
-            </span>
-          </div>
-
-          <div
-            style={{
-              width: '100%',
-              height: '3px',
-              backgroundColor: 'rgba(255, 255, 255, 0.08)',
-              borderRadius: '999px',
-              position: 'relative',
-              overflow: 'hidden',
-            }}
-          >
-            <div
-              ref={progressBarRef}
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                height: '100%',
-                width: '14%',
-                background: 'linear-gradient(90deg, var(--color-orange-primary), var(--color-orange-bright))',
-                boxShadow: '0 0 12px var(--color-orange-primary)',
-                borderRadius: '999px',
-                transition: 'width 0.1s ease-out',
-              }}
-            />
+        <div className="container">
+          <div className="projects-auto-marquee">
+            <div className="projects-auto-track">
+              {[...projectsData, ...projectsData].map((project, idx) => (
+                <ProjectCard key={`${project.id}-${idx}`} project={project} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
