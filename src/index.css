@@ -448,8 +448,8 @@ h1, h2, h3, h4, h5, h6 {
   transform: translateY(0);
 }
 
-/* Liquid fill hover effect for standalone <button> controls */
-button:not(.btn-primary):not(.btn-secondary):not([aria-label="Back to top"]) {
+/* Liquid fill hover effect for standalone <button> controls (excluding tab bar) */
+button:not(.btn-primary):not(.btn-secondary):not(.mbn-tab):not([aria-label="Back to top"]) {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -460,7 +460,7 @@ button[aria-label="Back to top"] {
   isolation: isolate;
 }
 
-button:not(.btn-primary):not(.btn-secondary)::before {
+button:not(.btn-primary):not(.btn-secondary):not(.mbn-tab)::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -476,17 +476,17 @@ button:not(.btn-primary):not(.btn-secondary)::before {
   z-index: -1;
 }
 
-button:not(.btn-primary):not(.btn-secondary):hover::before {
+button:not(.btn-primary):not(.btn-secondary):not(.mbn-tab):hover::before {
   top: -35%;
   transform: translate(-50%, 0) rotate(140deg);
 }
 
-button:not(.btn-primary):not(.btn-secondary):hover {
+button:not(.btn-primary):not(.btn-secondary):not(.mbn-tab):hover {
   color: #050505 !important;
   border-color: var(--color-orange-primary) !important;
 }
 
-button:not(.btn-primary):not(.btn-secondary):hover svg {
+button:not(.btn-primary):not(.btn-secondary):not(.mbn-tab):hover svg {
   color: #050505 !important;
 }
 

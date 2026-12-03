@@ -120,7 +120,7 @@ export const SkillsPage: React.FC = () => {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: 'min(50vh, 26vw)',
+                  fontSize: 'min(56vh, 30vw)',
                   lineHeight: 0.96,
                   letterSpacing: '0.02em',
                   margin: 0,

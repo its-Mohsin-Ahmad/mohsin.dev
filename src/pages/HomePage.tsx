@@ -266,9 +266,9 @@ export const HomePage: React.FC = () => {
                     style={{
                       display: 'inline-block',
                       whiteSpace: 'nowrap',
-                      fontSize: 'min(60vh, 16vw)',
-                      lineHeight: 0.96,
-                      letterSpacing: '0.02em',
+                      fontSize: 'min(60vh, 19.5vw)',
+                      lineHeight: 0.92,
+                      letterSpacing: '-0.01em',
                       textShadow: '0 0 55px rgba(255, 90, 0, 0.35)',
                     }}
                   >
