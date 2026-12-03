@@ -11,72 +11,101 @@ export const Marquee: React.FC<MarqueeProps> = ({
   speed = 22,
   className = '',
 }) => {
+  const repeated = [...items, ...items, ...items, ...items];
+
   return (
     <div
       className={`marquee-strip ${className}`}
       style={{
-        width: '100%',
-        overflow: 'hidden',
-        whiteSpace: 'nowrap',
-        display: 'flex',
-        alignItems: 'center',
-        padding: '1.25rem 0',
-        backgroundColor: 'rgba(11, 11, 13, 0.75)',
-        backdropFilter: 'blur(10px)',
-        borderTop: '1px solid rgba(255, 255, 255, 0.05)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-        userSelect: 'none',
         position: 'relative',
+        width: '100vw',
+        marginLeft: 'calc(50% - 50vw)',
+        padding: '0.75rem 0',
+        overflow: 'hidden',
+        userSelect: 'none',
         zIndex: 2,
       }}
     >
+      {/* Back Tilted Off-White Strip */}
       <div
-        className="marquee-track"
+        aria-hidden="true"
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '2.5rem',
-          animation: `marqueeLoop ${speed}s linear infinite`,
-          willChange: 'transform',
+          position: 'absolute',
+          left: '-4%',
+          right: '-4%',
+          top: '50%',
+          height: '50px',
+          backgroundColor: '#F4F1EA',
+          transform: 'translateY(-50%) rotate(1.5deg)',
+          boxShadow: '0 6px 20px rgba(0, 0, 0, 0.45)',
+          zIndex: 1,
+        }}
+      />
+
+      {/* Front Orange Scrolling Strip (Moving Towards Right Side) */}
+      <div
+        style={{
+          position: 'relative',
+          width: '104%',
+          marginLeft: '-2%',
+          background: 'linear-gradient(90deg, #FF5A00 0%, #FF781F 50%, #FF5A00 100%)',
+          color: '#08080A',
+          padding: '0.85rem 0',
+          boxShadow: '0 8px 28px rgba(255, 90, 0, 0.35)',
+          transform: 'rotate(-0.45deg)',
+          overflow: 'hidden',
+          zIndex: 2,
         }}
       >
-        {/* Render twice for seamless continuous loop */}
-        {[...items, ...items, ...items].map((item, idx) => (
-          <div
-            key={idx}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '2.5rem',
-              fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(1.5rem, 3.5vw, 2.5rem)',
-              letterSpacing: '0.08em',
-              color: idx % 2 === 0 ? 'var(--text-primary)' : 'var(--color-orange-primary)',
-              opacity: 0.85,
-            }}
-          >
-            <span>{item}</span>
-            <span
+        <div
+          className="marquee-track"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            width: 'max-content',
+            whiteSpace: 'nowrap',
+            animation: `marqueeLoopRight ${speed}s linear infinite`,
+            willChange: 'transform',
+          }}
+        >
+          {repeated.map((item, idx) => (
+            <div
+              key={idx}
               style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                backgroundColor: 'var(--color-orange-primary)',
-                boxShadow: '0 0 10px var(--color-orange-primary)',
-                opacity: 0.75,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '1.75rem',
+                paddingRight: '1.75rem',
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(1.35rem, 2.6vw, 1.9rem)',
+                letterSpacing: '0.06em',
+                color: '#08080A',
               }}
-            />
-          </div>
-        ))}
+            >
+              <span>{item}</span>
+              <span
+                aria-hidden="true"
+                style={{
+                  fontSize: '1.25rem',
+                  lineHeight: 1,
+                  color: '#08080A',
+                  opacity: 0.85,
+                }}
+              >
+                ✵
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
 
       <style>{`
-        @keyframes marqueeLoop {
+        @keyframes marqueeLoopRight {
           0% {
-            transform: translateX(0);
+            transform: translateX(-25%);
           }
           100% {
-            transform: translateX(-33.333%);
+            transform: translateX(0);
           }
         }
         @media (prefers-reduced-motion: reduce) {
