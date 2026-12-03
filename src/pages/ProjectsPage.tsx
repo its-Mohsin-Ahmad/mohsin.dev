@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { projectsData } from '../data/projects';
 import { ProjectCard } from '../components/ProjectCard';
 import { TextScramble } from '../components/TextScramble';
+import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
 import { ArrowRight, Compass, ChevronRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -207,15 +208,13 @@ export const ProjectsPage: React.FC = () => {
 
             {/* Bottom Subtitle & Gallery Controls */}
             <div style={{ maxWidth: '680px', zIndex: 4 }}>
-              <p
+              <RevealParagraph
                 style={{
-                  fontSize: '1.1rem',
                   color: 'var(--text-secondary)',
-                  lineHeight: 1.6,
                 }}
               >
-                A collection of ideas turned into real digital experiences. Explore the verified web applications and interfaces below.
-              </p>
+                A collection of ideas turned into <InlinePill variant="orange" icon="✦">real digital experiences.</InlinePill> Explore <InlinePill variant="blue" icon="⌘">9 live projects</InlinePill> crafted with modern UI and <InlinePill variant="light">clean code.</InlinePill>
+              </RevealParagraph>
 
               <div
                 style={{
@@ -397,16 +396,14 @@ export const ProjectsPage: React.FC = () => {
             >
               LIKE WHAT YOU SEE? <span style={{ color: 'var(--color-orange-primary)' }}>LET'S TALK.</span>
             </h2>
-            <p
+            <RevealParagraph
               style={{
                 color: 'var(--text-secondary)',
-                fontSize: '1.05rem',
-                lineHeight: 1.6,
                 marginBottom: '2rem',
               }}
             >
-              Every project starts with a conversation. Let's discuss how we can turn your digital project into a polished reality.
-            </p>
+              Every project starts with a <InlinePill variant="lavender" icon="✦">conversation.</InlinePill> Let's turn your digital idea into a <InlinePill variant="orange">polished reality.</InlinePill>
+            </RevealParagraph>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap' }}>
               <Link to="/contact" className="btn-primary">
                 <span>GET IN TOUCH</span>

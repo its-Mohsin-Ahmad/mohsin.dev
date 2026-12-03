@@ -166,6 +166,60 @@ export const SkillLogo: React.FC<SkillLogoProps> = ({ id, size = 30 }) => {
         </svg>
       );
 
+    case 'typescript':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="TypeScript logo">
+          <rect width="120" height="120" x="4" y="4" rx="14" fill="#3178C6" />
+          <path
+            fill="#FFF"
+            d="M27.5 64v10h16v45h12.5V74h16V64h-44.5zm63.2 44.5c2.6 1.5 6.4 2.7 10.6 2.7 5.2 0 8.1-2.1 8.1-5.2 0-3-2.2-4.6-8.4-6.9-8.8-3.1-13.9-7.6-13.9-15.1 0-9.1 7.6-15.9 19.3-15.9 5.9 0 10.2 1.3 13 2.8l-2.7 9.8c-2.1-1.1-5.5-2.3-10.1-2.3-4.6 0-7.2 2-7.2 4.6 0 3 2.7 4.4 9.1 6.8 9.2 3.4 13.4 8 13.4 15.5 0 9.4-7.1 16.4-20.6 16.4-6.1 0-11.6-1.5-14.6-3.4l4.1-9.7z"
+          />
+        </svg>
+      );
+
+    case 'github':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="GitHub logo">
+          <path
+            fill="#FFF"
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M64 10C34.2 10 10 34.2 10 64c0 23.9 15.5 44.1 37 51.3 2.7.5 3.7-1.2 3.7-2.6 0-1.3 0-4.7-.1-9.2-15 3.3-18.2-7.2-18.2-7.2-2.5-6.2-6-7.9-6-7.9-4.9-3.3.4-3.3.4-3.3 5.4.4 8.3 5.6 8.3 5.6 4.8 8.2 12.6 5.9 15.7 4.5.5-3.5 1.9-5.9 3.4-7.2-12-1.4-24.6-6-24.6-26.7 0-5.9 2.1-10.7 5.6-14.5-.6-1.4-2.4-6.9.5-14.3 0 0 4.5-1.5 14.9 5.5 4.3-1.2 9-1.8 13.6-1.8s9.3.6 13.6 1.8c10.3-7 14.9-5.5 14.9-5.5 2.9 7.4 1.1 12.9.5 14.3 3.5 3.8 5.6 8.6 5.6 14.5 0 20.8-12.6 25.3-24.7 26.6 1.9 1.7 3.7 5 3.7 10.1 0 7.3-.1 13.2-.1 15 0 1.5 1 3.1 3.7 2.6C102.5 108.1 118 87.9 118 64c0-29.8-24.2-54-54-54z"
+          />
+        </svg>
+      );
+
+    case 'vercel':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="Vercel logo">
+          <path fill="#FFF" d="M64 18L118 110H10L64 18z" />
+        </svg>
+      );
+
+    case 'excel':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="Microsoft Excel logo">
+          <rect x="38" y="16" width="76" height="96" rx="8" fill="#185C37" />
+          <path fill="#21A366" d="M38 16h38v24H38zM76 40h38v24H76z" />
+          <path fill="#107C41" d="M38 40h38v24H38zM76 64h38v24H76z" />
+          <path fill="#33C481" d="M76 16h38v24H76z" />
+          <rect x="14" y="34" width="60" height="60" rx="8" fill="#107C41" />
+          <path
+            fill="#FFF"
+            d="M31.5 49h9.2l7.1 12.1L55 49h8.8L52.6 64.2 64.5 80h-9.2l-7.6-12.7L40 80h-9l11.9-15.6L31.5 49z"
+          />
+        </svg>
+      );
+
+    case 'powerbi':
+      return (
+        <svg width={size} height={size} viewBox="0 0 128 128" fill="none" aria-label="Power BI logo">
+          <rect x="74" y="16" width="28" height="96" rx="5" fill="#E6AD10" />
+          <rect x="49" y="40" width="28" height="72" rx="5" fill="#F2C811" />
+          <rect x="24" y="64" width="28" height="48" rx="5" fill="#F9E04B" />
+        </svg>
+      );
+
     default:
       return null;
   }

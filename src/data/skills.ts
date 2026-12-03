@@ -3,7 +3,7 @@ export interface Skill {
   number: string;
   name: string;
   description: string;
-  category: 'frontend' | 'styling' | 'backend';
+  category: 'frontend' | 'styling' | 'backend' | 'tools' | 'analytics';
   iconColor: string;
   badge: string;
   progress: number;
@@ -99,5 +99,55 @@ export const skillsData: Skill[] = [
     iconColor: '#336791',
     badge: 'SQL',
     progress: 82
+  },
+  {
+    id: 'typescript',
+    number: '10',
+    name: 'TypeScript',
+    description: 'Type-safe JavaScript for scalable, maintainable web applications.',
+    category: 'frontend',
+    iconColor: '#3178C6',
+    badge: 'TS',
+    progress: 85
+  },
+  {
+    id: 'github',
+    number: '11',
+    name: 'GitHub',
+    description: 'Version control, collaborative workflows, and CI/CD repository management.',
+    category: 'tools',
+    iconColor: '#FFFFFF',
+    badge: 'GIT',
+    progress: 88
+  },
+  {
+    id: 'vercel',
+    number: '12',
+    name: 'Vercel',
+    description: 'Fast global edge deployments, previews, and production web hosting.',
+    category: 'tools',
+    iconColor: '#FFFFFF',
+    badge: 'CLOUD',
+    progress: 86
+  },
+  {
+    id: 'excel',
+    number: '13',
+    name: 'Microsoft Excel',
+    description: 'Advanced formulas, pivot tables, data cleaning, and financial modeling.',
+    category: 'analytics',
+    iconColor: '#217346',
+    badge: 'XLS',
+    progress: 92
+  },
+  {
+    id: 'powerbi',
+    number: '14',
+    name: 'Power BI',
+    description: 'Interactive business intelligence dashboards, DAX, and visual data storytelling.',
+    category: 'analytics',
+    iconColor: '#F2C811',
+    badge: 'BI',
+    progress: 88
   }
 ];

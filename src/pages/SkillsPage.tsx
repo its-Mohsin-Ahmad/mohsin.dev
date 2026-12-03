@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { skillsData } from '../data/skills';
 import { TechCard } from '../components/TechCard';
 import { TextScramble } from '../components/TextScramble';
+import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -202,15 +203,13 @@ export const SkillsPage: React.FC = () => {
               >
                 TOOLS I USE TO TURN IDEAS INTO BEAUTIFUL DIGITAL EXPERIENCES.
               </p>
-              <p
+              <RevealParagraph
                 style={{
-                  fontSize: '1rem',
                   color: 'var(--text-secondary)',
-                  lineHeight: 1.6,
                 }}
               >
-                I work with modern technologies to build fast, responsive, and scalable web applications. Here are the 9 core tools and technologies I use to bring ideas to life.
-              </p>
+                I work with modern technologies to build <InlinePill variant="blue" icon="⌘">fast & scalable</InlinePill> web apps. Here are the <InlinePill variant="orange" icon="✦">14 core tools</InlinePill> I use to bring ideas to <InlinePill variant="light">production.</InlinePill>
+              </RevealParagraph>
             </div>
           </div>
         </div>
@@ -281,15 +280,13 @@ export const SkillsPage: React.FC = () => {
                   ALWAYS LEARNING
                 </h3>
               </div>
-              <p
+              <RevealParagraph
                 style={{
                   color: 'var(--text-secondary)',
-                  fontSize: '1rem',
-                  lineHeight: 1.6,
                 }}
               >
-                New tools. Better solutions. A never-ending journey. Technology evolves rapidly, and I continuously refine my skills to build at the absolute highest standard.
-              </p>
+                New tools. Better solutions. Technology evolves rapidly, and I continuously refine my <InlinePill variant="lavender" icon="✦">engineering stack</InlinePill> to build at the <InlinePill variant="orange">highest standard.</InlinePill>
+              </RevealParagraph>
             </div>
 
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>

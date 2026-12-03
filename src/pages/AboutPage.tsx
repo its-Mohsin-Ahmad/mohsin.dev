@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { contactInfo } from '../data/navigation';
 import { TextScramble } from '../components/TextScramble';
+import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
 import { Code, Layout, Sparkles, ArrowRight, Download, GraduationCap, Award, Globe2, BrainCircuit, Briefcase, FileText, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';
@@ -236,29 +237,26 @@ export const AboutPage: React.FC = () => {
                 </span>
               </div>
 
-              <p
+              <RevealParagraph
                 className="about-hero-elem"
                 style={{
-                  fontSize: '1.025rem',
                   color: 'var(--text-secondary)',
-                  lineHeight: 1.7,
-                  maxWidth: '640px',
+                  maxWidth: '660px',
                 }}
               >
-                Motivated Software Engineering student at <strong style={{ color: '#FFF' }}>Islamia College Peshawar</strong> with a strong academic record (<strong style={{ color: 'var(--color-orange-bright)' }}>CGPA 3.95 / 4.00</strong>) and an active focus on frontend web development, software engineering, and business intelligence.
-              </p>
+                Motivated Software Engineering student at <InlinePill variant="light">Islamia College Peshawar</InlinePill> with a <InlinePill variant="orange" icon="✦">3.95 / 4.00</InlinePill> CGPA and an active focus on <InlinePill variant="blue" icon="⌘">frontend engineering</InlinePill> and business intelligence.
+              </RevealParagraph>
 
-              <p
+              <RevealParagraph
                 className="about-hero-elem"
                 style={{
-                  fontSize: '0.925rem',
+                  fontSize: 'clamp(0.95rem, 1.3vw, 1.08rem)',
                   color: 'var(--text-muted)',
-                  lineHeight: 1.65,
-                  maxWidth: '640px',
+                  maxWidth: '660px',
                 }}
               >
-                Skilled in HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, React, Microsoft Excel, and Power BI. Dedicated to building responsive, user-friendly web interfaces and interactive data dashboards, eager to apply technical knowledge, creativity, and problem-solving abilities to practical, high-impact projects.
-              </p>
+                Skilled in <InlinePill variant="blue">React & TypeScript</InlinePill>, Tailwind CSS, PostgreSQL, <InlinePill variant="emerald">Excel & Power BI</InlinePill>, dedicated to building responsive web interfaces and dashboards that <InlinePill variant="lavender">deliver impact.</InlinePill>
+              </RevealParagraph>
 
               <div
                 className="about-hero-elem"

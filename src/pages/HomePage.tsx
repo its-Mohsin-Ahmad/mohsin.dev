@@ -12,6 +12,7 @@ import { TextScramble } from '../components/TextScramble';
 import { RotatingText } from '../components/RotatingText';
 import { Marquee } from '../components/Marquee';
 import { HeroTicker } from '../components/HeroTicker';
+import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
 import { ArrowRight, MessageCircle, Mail, ChevronDown, Code, Zap, Layers, Download } from 'lucide-react';
 import gsap from 'gsap';
@@ -345,17 +346,17 @@ export const HomePage: React.FC = () => {
                 <RotatingText />
               </div>
 
-              <p
+              <RevealParagraph
                 className="hero-desc"
                 style={{
-                  fontSize: 'clamp(1rem, 1.4vw, 1.15rem)',
+                  fontSize: 'clamp(1.02rem, 1.45vw, 1.2rem)',
                   color: 'var(--text-secondary)',
-                  maxWidth: '560px',
-                  lineHeight: 1.6,
+                  maxWidth: '620px',
+                  lineHeight: 1.7,
                 }}
               >
-                I build modern, responsive, and interactive web experiences with thoughtful design and smooth motion.
-              </p>
+                I'm Mohsin, a <InlinePill variant="blue" icon="⌘">web developer</InlinePill> who builds modern, responsive interfaces and <InlinePill variant="orange" icon="✦">interactive</InlinePill> digital experiences with <InlinePill variant="light">smooth motion.</InlinePill>
+              </RevealParagraph>
 
               <div
                 className="hero-cta-group"
@@ -524,29 +525,24 @@ export const HomePage: React.FC = () => {
                 MORE THAN <span style={{ color: 'var(--color-orange-primary)' }}>JUST CODE.</span>
               </h2>
 
-              <p
-                className="reveal-on-scroll"
+              <RevealParagraph
                 style={{
-                  fontSize: '1.05rem',
                   color: 'var(--text-secondary)',
-                  lineHeight: 1.7,
                   marginBottom: '1.25rem',
                 }}
               >
-                To me, building websites isn't just about syntax and stylesheets—it's about orchestrating an interactive story. I combine visual aesthetics with robust architecture, creating digital experiences that are lightning-fast, responsive across every screen, and memorable.
-              </p>
+                To me, building websites isn't just about syntax—it's about orchestrating an <InlinePill variant="blue" icon="⌘">interactive story</InlinePill> that blends <InlinePill variant="lavender" icon="✦">visual aesthetics</InlinePill> with robust architecture, creating digital experiences that stay <InlinePill variant="orange">lightning-fast</InlinePill> across every screen.
+              </RevealParagraph>
 
-              <p
-                className="reveal-on-scroll"
+              <RevealParagraph
                 style={{
-                  fontSize: '0.95rem',
+                  fontSize: 'clamp(0.98rem, 1.35vw, 1.12rem)',
                   color: 'var(--text-muted)',
-                  lineHeight: 1.6,
                   marginBottom: '2rem',
                 }}
               >
-                Whether it's modern component architecture with React, dynamic styling with Tailwind, seamless backend integration, or high-performance GSAP motion design, I obsess over the details that transform ordinary ideas into extraordinary digital reality.
-              </p>
+                Whether it's component architecture with <InlinePill variant="blue">React & TypeScript</InlinePill>, styling with <InlinePill variant="lavender">Tailwind CSS</InlinePill>, backend data with <InlinePill variant="emerald">PostgreSQL</InlinePill>, or GSAP motion design, I obsess over details that <InlinePill variant="light">still ship.</InlinePill>
+              </RevealParagraph>
 
               <div className="reveal-on-scroll" style={{ display: 'flex', gap: '1rem' }}>
                 <Link to="/about" className="btn-secondary">
@@ -788,16 +784,14 @@ export const HomePage: React.FC = () => {
               HAVE AN IDEA? <span style={{ color: 'var(--color-orange-primary)' }}>LET'S BUILD IT.</span>
             </h2>
 
-            <p
+            <RevealParagraph
               style={{
                 color: 'var(--text-secondary)',
-                fontSize: '1.1rem',
-                lineHeight: 1.6,
                 marginBottom: '2.5rem',
               }}
             >
-              Whether you need a cutting-edge web application, an interactive showcase, or a sleek responsive overhaul, I'm ready to bring your vision to life.
-            </p>
+              Whether you need a cutting-edge <InlinePill variant="blue" icon="⌘">web application</InlinePill>, an interactive showcase, or a sleek <InlinePill variant="orange" icon="✦">responsive overhaul</InlinePill>, I'm ready to bring your <InlinePill variant="light">vision to life.</InlinePill>
+            </RevealParagraph>
 
             <div
               style={{

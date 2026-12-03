@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { contactInfo } from '../data/navigation';
 import { TextScramble } from '../components/TextScramble';
+import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
 import { MessageCircle, Mail, Copy, Check, Send, AlertCircle, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
@@ -226,18 +227,16 @@ export const ContactPage: React.FC = () => {
               </div>
             </div>
 
-            <p
+            <RevealParagraph
               className="contact-fade-elem"
               style={{
-                fontSize: '1.15rem',
                 color: 'var(--text-secondary)',
-                maxWidth: '640px',
-                lineHeight: 1.6,
+                maxWidth: '660px',
                 zIndex: 4,
               }}
             >
-              Have a project in mind? Let's talk about bringing it to life. Reach out directly via WhatsApp, email, or through the message form below.
-            </p>
+              Have a project in mind? Let's bring it to life via <InlinePill variant="emerald" icon="✦">WhatsApp</InlinePill>, <InlinePill variant="blue" icon="⌘">Email</InlinePill>, or the message form <InlinePill variant="light">below.</InlinePill>
+            </RevealParagraph>
           </div>
         </div>
       </section>
