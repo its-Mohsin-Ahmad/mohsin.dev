@@ -29,10 +29,11 @@ export const HeroTicker: React.FC<HeroTickerProps> = ({
         position: 'relative',
         width: '100vw',
         marginLeft: 'calc(50% - 50vw)',
-        padding: '0.65rem 0',
+        marginTop: '-2.25rem',
+        padding: '0.35rem 0',
         overflow: 'hidden',
         userSelect: 'none',
-        zIndex: 4,
+        zIndex: 5,
       }}
     >
       {/* Back Tilted Off-White Strip */}

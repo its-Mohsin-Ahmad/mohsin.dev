@@ -233,7 +233,7 @@ export const HomePage: React.FC = () => {
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
-                margin: '0.25rem 0',
+                margin: '0.25rem 0 0',
               }}
             >
               {/* Background Layer (z-index: 1): Giant ~60vh Single-Line Text */}
