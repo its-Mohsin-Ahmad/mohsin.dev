@@ -681,6 +681,29 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Responsive: mobile 3D hero text & portrait sizing */
+@media (max-width: 768px) {
+  .hero-3d-stage {
+    min-height: clamp(300px, 48vh, 460px) !important;
+  }
+  .hero-3d-title {
+    font-size: clamp(5.75rem, 29vw, 30vh) !important;
+    line-height: 0.88 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    flex-wrap: wrap !important;
+    align-content: center !important;
+  }
+  .hero-3d-title-wrap {
+    white-space: normal !important;
+    font-size: clamp(5.75rem, 29vw, 30vh) !important;
+    line-height: 0.88 !important;
+  }
+  .hero-3d-img {
+    height: clamp(250px, 40vh, 390px) !important;
+  }
+}
+
 /* Reduced Motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

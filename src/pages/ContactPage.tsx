@@ -133,8 +133,11 @@ export const ContactPage: React.FC = () => {
           ========================================================================= */}
       <section
         style={{
-          paddingTop: 'calc(var(--header-height) + 3rem)',
-          paddingBottom: '3rem',
+          minHeight: '75vh',
+          display: 'flex',
+          alignItems: 'center',
+          paddingTop: 'calc(var(--header-height) + 1rem)',
+          paddingBottom: '2.5rem',
           position: 'relative',
         }}
       >
@@ -164,17 +167,18 @@ export const ContactPage: React.FC = () => {
 
             {/* 3D Layered Center Stage: 50vh Heading BEHIND Large Centered Picture */}
             <div
+              className="hero-3d-stage"
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: 'clamp(420px, 70vh, 780px)',
+                minHeight: 'clamp(360px, 54vh, 600px)',
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
               }}
             >
               <h1
-                className="contact-fade-elem font-display"
+                className="contact-fade-elem font-display hero-3d-title"
                 style={{
                   position: 'absolute',
                   inset: 0,
@@ -208,11 +212,12 @@ export const ContactPage: React.FC = () => {
                 <img
                   src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
                   alt="Mohsin Ahmad portrait"
+                  className="hero-3d-img"
                   style={{
                     display: 'block',
                     width: 'auto',
                     maxWidth: '94vw',
-                    height: 'clamp(400px, 70vh, 760px)',
+                    height: 'clamp(360px, 54vh, 600px)',
                     objectFit: 'contain',
                     objectPosition: 'bottom center',
                     filter: 'drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 42px rgba(255, 90, 0, 0.42))',

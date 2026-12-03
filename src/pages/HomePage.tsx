@@ -224,6 +224,7 @@ export const HomePage: React.FC = () => {
 
             {/* 3D Layered Center Stage: ~60vh Heading BEHIND Large Anchored Portrait */}
             <div
+              className="hero-3d-stage"
               style={{
                 position: 'relative',
                 width: '100%',
@@ -236,6 +237,7 @@ export const HomePage: React.FC = () => {
             >
               {/* Background Layer (z-index: 1): Giant ~60vh Single-Line Text */}
               <h1
+                className="hero-3d-title"
                 style={{
                   position: 'absolute',
                   inset: 0,
@@ -262,7 +264,7 @@ export const HomePage: React.FC = () => {
                   }}
                 >
                   <span
-                    className="hero-title-mask font-display"
+                    className="hero-title-mask font-display hero-3d-title-wrap"
                     style={{
                       display: 'inline-block',
                       whiteSpace: 'nowrap',
@@ -309,6 +311,7 @@ export const HomePage: React.FC = () => {
                   ref={characterRef}
                   src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
                   alt="Mohsin Ahmad portrait"
+                  className="hero-3d-img"
                   style={{
                     display: 'block',
                     width: 'auto',

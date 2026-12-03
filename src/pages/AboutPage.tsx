@@ -107,12 +107,12 @@ export const AboutPage: React.FC = () => {
           ========================================================================= */}
       <section
         style={{
-          minHeight: '85vh',
+          minHeight: '75vh',
           display: 'flex',
           alignItems: 'center',
           position: 'relative',
-          paddingTop: 'calc(var(--header-height) + 2rem)',
-          paddingBottom: '4rem',
+          paddingTop: 'calc(var(--header-height) + 1rem)',
+          paddingBottom: '2.5rem',
         }}
       >
         <div className="container">
@@ -143,10 +143,11 @@ export const AboutPage: React.FC = () => {
 
             {/* 3D Layered Center Stage: 50vh Heading BEHIND Large Centered Picture */}
             <div
+              className="hero-3d-stage"
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: 'clamp(440px, 72vh, 800px)',
+                minHeight: 'clamp(360px, 54vh, 600px)',
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
@@ -154,7 +155,7 @@ export const AboutPage: React.FC = () => {
             >
               {/* Background Layer (z-index: 1): 50vh Text */}
               <h1
-                className="about-hero-elem font-display"
+                className="about-hero-elem font-display hero-3d-title"
                 style={{
                   position: 'absolute',
                   inset: 0,
@@ -203,11 +204,12 @@ export const AboutPage: React.FC = () => {
                   ref={characterRef}
                   src={`${import.meta.env.BASE_URL}assets/anime/about.png`}
                   alt="Mohsin Ahmad illustration"
+                  className="hero-3d-img"
                   style={{
                     display: 'block',
                     width: 'auto',
                     maxWidth: '94vw',
-                    height: 'clamp(420px, 72vh, 780px)',
+                    height: 'clamp(360px, 54vh, 600px)',
                     objectFit: 'contain',
                     objectPosition: 'bottom center',
                     filter: 'drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 42px rgba(255, 90, 0, 0.45))',
