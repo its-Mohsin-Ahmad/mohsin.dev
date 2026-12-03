@@ -563,6 +563,46 @@ button:not(.btn-primary):not(.btn-secondary):not(.mbn-tab):hover svg {
   background: var(--color-orange-primary);
 }
 
+/* Auto-scrolling leftward skill cards track */
+.skills-auto-marquee {
+  width: 100%;
+  overflow: hidden;
+  padding: 0.5rem 0 1.25rem;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.skills-auto-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  width: max-content;
+  animation: skillsScrollLeft 38s linear infinite;
+  will-change: transform;
+}
+
+.skills-auto-marquee:hover .skills-auto-track,
+.skills-auto-marquee:focus-within .skills-auto-track {
+  animation-play-state: paused;
+}
+
+@keyframes skillsScrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-auto-track {
+    animation: none !important;
+  }
+}
+
 /* Japanese Anime Accents */
 .japanese-vertical {
   writing-mode: vertical-rl;

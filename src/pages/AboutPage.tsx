@@ -89,8 +89,8 @@ export const AboutPage: React.FC = () => {
   return (
     <div ref={containerRef} style={{ position: 'relative', overflow: 'hidden' }}>
       <SEO
-        title="About Mohsin Ahmad — Software Engineering Student & Frontend Developer"
-        description="Learn about Mohsin Ahmad: Software Engineering student at Islamia College Peshawar (CGPA 3.95/4.00), frontend web developer, and Microsoft Power BI & Excel specialist."
+        title="About Mohsin Ahmad — Software Engineering Student & Full Stack Developer"
+        description="Learn about Mohsin Ahmad: Software Engineering student at Islamia College Peshawar (CGPA 3.95/4.00), full stack web developer, and Microsoft Power BI & Excel specialist."
         path="/about"
         image={`${SITE_URL}/assets/anime/about.png`}
         type="profile"
@@ -233,7 +233,7 @@ export const AboutPage: React.FC = () => {
                     textTransform: 'uppercase',
                   }}
                 >
-                  MOHSIN AHMAD • SOFTWARE ENGINEERING STUDENT • FRONTEND WEB DEVELOPER
+                  MOHSIN AHMAD • SOFTWARE ENGINEERING STUDENT • FULL STACK WEB DEVELOPER
                 </span>
               </div>
 
@@ -244,7 +244,7 @@ export const AboutPage: React.FC = () => {
                   maxWidth: '660px',
                 }}
               >
-                Motivated Software Engineering student at <InlinePill variant="light">Islamia College Peshawar</InlinePill> with a <InlinePill variant="orange" icon="✦">3.95 / 4.00</InlinePill> CGPA and an active focus on <InlinePill variant="blue" icon="⌘">frontend engineering</InlinePill> and business intelligence.
+                Motivated Software Engineering student at <InlinePill variant="light">Islamia College Peshawar</InlinePill> with a <InlinePill variant="orange" icon="✦">3.95 / 4.00</InlinePill> CGPA and an active focus on <InlinePill variant="blue" icon="⌘">full stack engineering</InlinePill> and business intelligence.
               </RevealParagraph>
 
               <RevealParagraph
@@ -309,7 +309,7 @@ export const AboutPage: React.FC = () => {
                 </div>
                 <div className="glass-panel" style={{ padding: '1rem', textAlign: 'center' }}>
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.1rem', color: 'var(--color-orange-primary)' }}>8 Mo+</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Frontend Dev</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Full Stack Dev</div>
                 </div>
               </div>
             </div>
@@ -463,7 +463,7 @@ export const AboutPage: React.FC = () => {
 
                   <div style={{ padding: '0.9rem', backgroundColor: 'rgba(5, 5, 5, 0.5)', borderRadius: '6px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem' }}>
-                      <span style={{ color: '#FFF', fontWeight: 600, fontSize: '0.95rem' }}>Frontend Web Development</span>
+                      <span style={{ color: '#FFF', fontWeight: 600, fontSize: '0.95rem' }}>Full Stack Web Development</span>
                       <span style={{ color: 'var(--color-orange-primary)', fontSize: '0.8rem', fontWeight: 700 }}>8 Months</span>
                     </div>
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.825rem', margin: 0, lineHeight: 1.5 }}>

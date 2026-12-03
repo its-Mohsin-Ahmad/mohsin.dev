@@ -726,13 +726,12 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          <div
-            className="skills-slip-track"
-            data-lenis-prevent
-          >
-            {skillsData.map((skill) => (
-              <TechCard key={skill.id} skill={skill} />
-            ))}
+          <div className="skills-auto-marquee">
+            <div className="skills-auto-track">
+              {[...skillsData, ...skillsData].map((skill, idx) => (
+                <TechCard key={`${skill.id}-${idx}`} skill={skill} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

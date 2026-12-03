@@ -227,15 +227,14 @@ export const SkillsPage: React.FC = () => {
         }}
       >
         <div className="container">
-          <div
-            className="skills-grid-container skills-slip-track"
-            data-lenis-prevent
-          >
-            {skillsData.map((skill) => (
-              <div key={skill.id} className="skills-grid-item" style={{ flex: '0 0 auto' }}>
-                <TechCard skill={skill} />
-              </div>
-            ))}
+          <div className="skills-grid-container skills-auto-marquee">
+            <div className="skills-auto-track">
+              {[...skillsData, ...skillsData].map((skill, idx) => (
+                <div key={`${skill.id}-${idx}`} className="skills-grid-item" style={{ flex: '0 0 auto' }}>
+                  <TechCard skill={skill} />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
