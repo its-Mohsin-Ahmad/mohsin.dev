@@ -11,6 +11,7 @@ import { BackgroundParticles } from '../components/BackgroundParticles';
 import { TextScramble } from '../components/TextScramble';
 import { RotatingText } from '../components/RotatingText';
 import { Marquee } from '../components/Marquee';
+import { HeroTicker } from '../components/HeroTicker';
 import { SEO, SITE_URL } from '../components/SEO';
 import { ArrowRight, MessageCircle, Mail, ChevronDown, Code, Zap, Layers, Download } from 'lucide-react';
 import gsap from 'gsap';
@@ -134,7 +135,7 @@ export const HomePage: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           position: 'relative',
-          paddingTop: 'calc(var(--header-height) + 1rem)',
+          paddingTop: 'calc(var(--header-height) + 1.75rem)',
           paddingBottom: '2.5rem',
         }}
       >
@@ -325,6 +326,9 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
+            {/* Crossed Orange & Off-White Infinite Scrolling Ribbon */}
+            <HeroTicker />
+
             {/* Bottom Content: Role, Description, CTAs & Socials */}
             <div
               style={{
@@ -437,36 +441,32 @@ export const HomePage: React.FC = () => {
                   <span>WhatsApp</span>
                 </a>
               </div>
+
+              {/* Scroll Indicator */}
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  color: 'var(--text-muted)',
+                  fontSize: '0.75rem',
+                  fontFamily: 'var(--font-heading)',
+                  letterSpacing: '0.15em',
+                  textTransform: 'uppercase',
+                  cursor: 'pointer',
+                  marginTop: '0.75rem',
+                }}
+                onClick={() => {
+                  const nextSec = document.getElementById('intro-section');
+                  nextSec?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                <span>SCROLL DOWN</span>
+                <ChevronDown size={16} color="var(--color-orange-primary)" className="bounce-arrow" />
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '1.5rem',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '0.35rem',
-            color: 'var(--text-muted)',
-            fontSize: '0.75rem',
-            fontFamily: 'var(--font-heading)',
-            letterSpacing: '0.15em',
-            textTransform: 'uppercase',
-            cursor: 'pointer',
-            zIndex: 10,
-          }}
-          onClick={() => {
-            const nextSec = document.getElementById('intro-section');
-            nextSec?.scrollIntoView({ behavior: 'smooth' });
-          }}
-        >
-          <span>SCROLL DOWN</span>
-          <ChevronDown size={16} color="var(--color-orange-primary)" className="bounce-arrow" />
         </div>
       </section>
 
