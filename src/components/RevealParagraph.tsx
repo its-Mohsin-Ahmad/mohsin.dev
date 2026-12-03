@@ -59,9 +59,9 @@ export const InlinePill: React.FC<InlinePillProps> = ({
         backgroundColor: palette.bg,
         color: palette.color,
         border: palette.border,
-        fontFamily: 'var(--font-heading)',
-        fontWeight: 600,
-        fontSize: '0.9em',
+        fontFamily: 'var(--font-body)',
+        fontWeight: 500,
+        fontSize: '0.92em',
         lineHeight: 1.35,
         verticalAlign: 'baseline',
         margin: '0 0.14em',
@@ -148,11 +148,12 @@ export const RevealParagraph: React.FC<RevealParagraphProps> = ({
       ref={pRef}
       className={className}
       style={{
-        fontSize: 'clamp(1.05rem, 1.55vw, 1.32rem)',
-        lineHeight: 1.75,
+        fontFamily: 'var(--font-body)',
+        fontSize: 'clamp(1.1rem, 1.65vw, 1.4rem)',
+        lineHeight: 1.58,
         color: 'var(--text-primary)',
-        fontWeight: 400,
-        letterSpacing: '-0.01em',
+        fontWeight: 500,
+        letterSpacing: '-0.02em',
         ...style,
       }}
     >
