@@ -131,12 +131,12 @@ export const HomePage: React.FC = () => {
           ========================================================================= */}
       <section
         style={{
-          minHeight: '100vh',
+          minHeight: '75vh',
           display: 'flex',
           alignItems: 'center',
           position: 'relative',
-          paddingTop: 'calc(var(--header-height) + 2rem)',
-          paddingBottom: '4rem',
+          paddingTop: 'calc(var(--header-height) + 1rem)',
+          paddingBottom: '2.5rem',
         }}
       >
         {/* Atmospheric Floating Embers / Sparks */}
@@ -223,19 +223,19 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* 3D Layered Center Stage: Full-Visibility 50vh Heading BEHIND Large Anchored Portrait */}
+            {/* 3D Layered Center Stage: ~60vh Heading BEHIND Large Anchored Portrait */}
             <div
               style={{
                 position: 'relative',
                 width: '100%',
-                minHeight: 'clamp(480px, 78vh, 860px)',
+                minHeight: 'clamp(360px, 54vh, 600px)',
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
                 margin: '0.25rem 0',
               }}
             >
-              {/* Background Layer (z-index: 1): Giant Single-Line Text (Fully Visible, No Clipping) */}
+              {/* Background Layer (z-index: 1): Giant ~60vh Single-Line Text */}
               <h1
                 style={{
                   position: 'absolute',
@@ -267,7 +267,7 @@ export const HomePage: React.FC = () => {
                     style={{
                       display: 'inline-block',
                       whiteSpace: 'nowrap',
-                      fontSize: 'min(42vh, 14.5vw)',
+                      fontSize: 'min(60vh, 16vw)',
                       lineHeight: 0.96,
                       letterSpacing: '0.02em',
                       textShadow: '0 0 55px rgba(255, 90, 0, 0.35)',
@@ -303,7 +303,7 @@ export const HomePage: React.FC = () => {
                   justifyContent: 'center',
                   alignItems: 'flex-end',
                   width: '100%',
-                  maxWidth: '820px',
+                  maxWidth: '760px',
                 }}
               >
                 <img
@@ -314,7 +314,7 @@ export const HomePage: React.FC = () => {
                     display: 'block',
                     width: 'auto',
                     maxWidth: '94vw',
-                    height: 'clamp(460px, 78vh, 840px)',
+                    height: 'clamp(360px, 54vh, 600px)',
                     objectFit: 'contain',
                     objectPosition: 'bottom center',
                     filter: 'drop-shadow(0 28px 55px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 42px rgba(255, 90, 0, 0.38))',
