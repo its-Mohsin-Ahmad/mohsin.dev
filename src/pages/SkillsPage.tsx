@@ -51,8 +51,8 @@ export const SkillsPage: React.FC = () => {
   return (
     <div ref={containerRef} style={{ position: 'relative', overflow: 'hidden' }}>
       <SEO
-        title="Skills & Tech Stack — Mohsin Ahmad | React, TypeScript, Tailwind & Power BI"
-        description="Technical skills of Mohsin Ahmad: HTML5, CSS3, JavaScript, TypeScript, React, Tailwind CSS, Bootstrap, GSAP, Git, Microsoft Excel, and Power BI."
+        title="Skills & Tech Stack — Mohsin Ahmad | React, Tailwind, PostgreSQL & Supabase"
+        description="Technical skills of Mohsin Ahmad: HTML5, CSS3, JavaScript, Bootstrap, Tailwind CSS, React, Firebase, Supabase, PostgreSQL, and Power BI."
         path="/skills"
         image={`${SITE_URL}/assets/anime/skills.png`}
         structuredData={{
