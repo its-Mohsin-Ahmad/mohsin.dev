@@ -1,28 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { KonohaLogo } from './KonohaLogo';
 import { GithubIcon } from './GithubIcon';
 import { LinkedInIcon, FacebookIcon } from './SocialIcons';
 import { navItems, contactInfo } from '../data/navigation';
-import { useLenis } from '../context/LenisContext';
-import { ArrowUp, MessageCircle, Mail, Heart } from 'lucide-react';
+import { MessageCircle, Mail, Heart } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const { scrollTo } = useLenis();
-  const [showBackToTop, setShowBackToTop] = useState(false);
   const currentYear = new Date().getFullYear();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowBackToTop(window.scrollY > 400);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleBackToTop = () => {
-    scrollTo(0, { duration: 1.2 });
-  };
 
   return (
     <footer
@@ -252,43 +237,6 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating Back-To-Top button */}
-      <button
-        onClick={handleBackToTop}
-        aria-label="Back to top"
-        style={{
-          position: 'fixed',
-          bottom: '2rem',
-          right: '2rem',
-          width: '46px',
-          height: '46px',
-          borderRadius: '50%',
-          backgroundColor: 'rgba(17, 17, 20, 0.85)',
-          backdropFilter: 'blur(10px)',
-          border: '1px solid var(--border-hover)',
-          color: 'var(--color-orange-primary)',
-          boxShadow: '0 8px 24px -4px var(--color-orange-glow)',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 90,
-          opacity: showBackToTop ? 1 : 0,
-          transform: showBackToTop ? 'translateY(0)' : 'translateY(20px)',
-          pointerEvents: showBackToTop ? 'all' : 'none',
-          transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.backgroundColor = 'var(--color-orange-primary)';
-          e.currentTarget.style.color = '#050505';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.backgroundColor = 'rgba(17, 17, 20, 0.85)';
-          e.currentTarget.style.color = 'var(--color-orange-primary)';
-        }}
-      >
-        <ArrowUp size={20} />
-      </button>
     </footer>
   );
 };

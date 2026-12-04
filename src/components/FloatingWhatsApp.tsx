@@ -10,15 +10,83 @@ export const FloatingWhatsApp: React.FC = () => {
       aria-label="Chat with Mohsin Ahmad on WhatsApp"
       className="floating-whatsapp-btn"
     >
-      {/* Organic liquid-glass outer fluid shell */}
-      <span className="whatsapp-fluid-shell" aria-hidden="true" />
-      <span className="whatsapp-fluid-rim" aria-hidden="true" />
+      {/* Realistic 3D Sculpted Liquid-Glass Fluid SVG */}
+      <svg
+        className="whatsapp-liquid-svg"
+        viewBox="0 0 200 200"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          {/* Clear Liquid Glass Gradient */}
+          <radialGradient id="wa-glass-clear" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.62" />
+            <stop offset="38%" stopColor="#DCE4EE" stopOpacity="0.28" />
+            <stop offset="72%" stopColor="#9AA6B5" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.48" />
+          </radialGradient>
+
+          {/* Molten Orange Liquid Glass Gradient (Hover) */}
+          <radialGradient id="wa-glass-orange" cx="35%" cy="28%" r="72%">
+            <stop offset="0%" stopColor="#FFD4A3" stopOpacity="0.92" />
+            <stop offset="42%" stopColor="#FF7A1A" stopOpacity="0.88" />
+            <stop offset="78%" stopColor="#FF5A00" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#FFB066" stopOpacity="0.95" />
+          </radialGradient>
+
+          {/* Specular Rim Stroke */}
+          <linearGradient id="wa-rim-clear" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+            <stop offset="45%" stopColor="#B8C4D0" stopOpacity="0.45" />
+            <stop offset="75%" stopColor="#FFFFFF" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#7A8696" stopOpacity="0.55" />
+          </linearGradient>
+
+          <linearGradient id="wa-rim-orange" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stopColor="#FFF0DC" stopOpacity="0.98" />
+            <stop offset="50%" stopColor="#FF7A1A" stopOpacity="0.85" />
+            <stop offset="100%" stopColor="#FFD199" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+
+        {/* Outer sculpted multi-lobe liquid-glass body (Clear) */}
+        <path
+          className="wa-fluid-clear"
+          d="M96 15c13-1 22 14 35 19 14 5 29 1 37 13 8 12-1 27 4 40 5 14 19 23 16 37-3 14-18 19-25 31-7 13-3 28-16 35-13 7-26-5-40-5-14 0-26 12-39 7-13-5-11-21-20-31-9-11-26-14-28-28-2-14 13-24 16-38 3-14-7-28 2-39 9-11 25-6 37-13 11-7 10-27 21-28Z"
+          fill="url(#wa-glass-clear)"
+          stroke="url(#wa-rim-clear)"
+          strokeWidth="2.8"
+        />
+
+        {/* Outer sculpted multi-lobe liquid-glass body (Orange Hover) */}
+        <path
+          className="wa-fluid-orange"
+          d="M96 15c13-1 22 14 35 19 14 5 29 1 37 13 8 12-1 27 4 40 5 14 19 23 16 37-3 14-18 19-25 31-7 13-3 28-16 35-13 7-26-5-40-5-14 0-26 12-39 7-13-5-11-21-20-31-9-11-26-14-28-28-2-14 13-24 16-38 3-14-7-28 2-39 9-11 25-6 37-13 11-7 10-27 21-28Z"
+          fill="url(#wa-glass-orange)"
+          stroke="url(#wa-rim-orange)"
+          strokeWidth="3"
+        />
+
+        {/* Realistic Glass Specular Crescent Highlights */}
+        <path
+          d="M52 44c12-12 29-18 44-17-12 4-25 11-36 23-8 9-13 20-15 31-3-13 0-28 7-37Z"
+          fill="#FFFFFF"
+          fillOpacity="0.68"
+        />
+        <path
+          d="M156 128c-6 15-17 28-31 35 11-9 20-21 25-35 3-9 4-18 3-27 6 8 7 18 3 27Z"
+          fill="#FFFFFF"
+          fillOpacity="0.48"
+        />
+        <circle cx="42" cy="64" r="4" fill="#FFFFFF" fillOpacity="0.65" />
+        <circle cx="152" cy="52" r="3" fill="#FFFFFF" fillOpacity="0.55" />
+      </svg>
 
       {/* Inner authentic WhatsApp green circle + icon */}
       <span className="whatsapp-core-badge">
         <svg
-          width="30"
-          height="30"
+          width="28"
+          height="28"
           viewBox="0 0 128 128"
           fill="none"
           aria-hidden="true"
