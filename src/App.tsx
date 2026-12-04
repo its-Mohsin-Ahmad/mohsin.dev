@@ -7,6 +7,7 @@ import { InitialLoader } from './components/InitialLoader';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgress } from './components/ScrollProgress';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HomePage } from './pages/HomePage';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -54,6 +55,8 @@ export const App: React.FC = () => {
           </main>
 
           <Footer />
+
+          <FloatingWhatsApp />
 
           <MobileBottomNav />
         </div>

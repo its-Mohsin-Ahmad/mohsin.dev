@@ -903,6 +903,138 @@ html.lenis, html.lenis body {
   }
 }
 
+/* Floating Liquid-Glass WhatsApp Button (Right Side) */
+.floating-whatsapp-btn {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 5.75rem;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 95;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-whatsapp-btn:hover {
+  transform: scale(1.08) translateY(-3px);
+}
+
+.floating-whatsapp-btn:active {
+  transform: scale(0.96);
+}
+
+.whatsapp-fluid-shell {
+  position: absolute;
+  inset: 0;
+  border-radius: 44% 56% 62% 38% / 48% 40% 60% 52%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(200, 210, 220, 0.2) 50%,
+    rgba(255, 255, 255, 0.36) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 4px 10px rgba(255, 255, 255, 0.65),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.35),
+    0 10px 26px rgba(0, 0, 0, 0.48);
+  animation: whatsappFluidMorph 7s ease-in-out infinite;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.whatsapp-fluid-rim {
+  position: absolute;
+  inset: -3px;
+  border-radius: 54% 46% 40% 60% / 42% 58% 42% 58%;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.4);
+  animation: whatsappFluidMorphAlt 9s ease-in-out infinite;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  pointer-events: none;
+}
+
+.floating-whatsapp-btn:hover .whatsapp-fluid-shell {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 136, 51, 0.92) 0%,
+    rgba(255, 90, 0, 0.85) 55%,
+    rgba(255, 160, 70, 0.92) 100%
+  );
+  border-color: rgba(255, 185, 110, 0.9);
+  box-shadow:
+    inset 0 4px 12px rgba(255, 240, 215, 0.75),
+    inset 0 -4px 10px rgba(180, 50, 0, 0.45),
+    0 10px 30px rgba(255, 90, 0, 0.65);
+}
+
+.floating-whatsapp-btn:hover .whatsapp-fluid-rim {
+  border-color: rgba(255, 120, 30, 0.85);
+  box-shadow: 0 0 22px rgba(255, 90, 0, 0.6), inset 0 2px 8px rgba(255, 220, 180, 0.6);
+}
+
+.whatsapp-core-badge {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #34eb7a 0%, #22b858 55%, #169442 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floating-whatsapp-btn:hover .whatsapp-core-badge {
+  transform: scale(1.05);
+}
+
+@keyframes whatsappFluidMorph {
+  0%, 100% {
+    border-radius: 44% 56% 62% 38% / 48% 40% 60% 52%;
+    transform: rotate(0deg);
+  }
+  33% {
+    border-radius: 58% 42% 44% 56% / 38% 58% 42% 62%;
+    transform: rotate(12deg);
+  }
+  66% {
+    border-radius: 40% 60% 54% 46% / 60% 42% 58% 40%;
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes whatsappFluidMorphAlt {
+  0%, 100% {
+    border-radius: 54% 46% 40% 60% / 42% 58% 42% 58%;
+    transform: rotate(0deg);
+  }
+  50% {
+    border-radius: 42% 58% 60% 40% / 56% 40% 60% 44%;
+    transform: rotate(-16deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-whatsapp-btn {
+    right: 1rem;
+    bottom: 5.5rem;
+    width: 60px;
+    height: 60px;
+  }
+  .whatsapp-core-badge {
+    width: 42px;
+    height: 42px;
+  }
+}
+
 /* Reduced Motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
