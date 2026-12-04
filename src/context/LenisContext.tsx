@@ -23,16 +23,21 @@ export const LenisProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const location = useLocation();
 
   useEffect(() => {
-    // Check prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isDesktopFinePointer =
+      window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 1024;
+
+    // Use native hardware momentum scrolling on mobile/touch devices
+    if (!isDesktopFinePointer || prefersReducedMotion) {
+      return;
+    }
 
     const lenis = new Lenis({
-      duration: prefersReducedMotion ? 0.1 : 1.1,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
-      smoothWheel: !prefersReducedMotion,
-      touchMultiplier: 1.5,
+      smoothWheel: true,
     });
 
     lenisRef.current = lenis;

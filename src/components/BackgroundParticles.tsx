@@ -5,7 +5,8 @@ export const BackgroundParticles: React.FC = () => {
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const isDesktop = window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768;
+    if (prefersReducedMotion || !isDesktop) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;

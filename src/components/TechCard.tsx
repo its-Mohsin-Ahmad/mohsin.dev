@@ -81,10 +81,9 @@ export const TechCard: React.FC<TechCardProps> = ({ skill }) => {
           height: '100%',
           position: 'relative',
           overflow: 'hidden',
-          backgroundColor: 'rgba(16, 16, 20, 0.72)',
-          backdropFilter: 'blur(16px)',
+          backgroundColor: 'rgba(16, 16, 22, 0.92)',
           border: '1px solid rgba(255, 255, 255, 0.08)',
-          boxShadow: '0 12px 35px -8px rgba(0, 0, 0, 0.6)',
+          boxShadow: '0 10px 28px -8px rgba(0, 0, 0, 0.55)',
           outline: 'none',
         }}
       >
