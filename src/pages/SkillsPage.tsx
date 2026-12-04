@@ -154,22 +154,6 @@ export const SkillsPage: React.FC = () => {
                 }}
                 className="skills-bust-wrap"
               >
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '-8px',
-                    right: '-8px',
-                    fontFamily: 'var(--font-heading)',
-                    fontSize: '0.75rem',
-                    color: 'var(--color-orange-primary)',
-                    letterSpacing: '0.15em',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    zIndex: 4,
-                  }}
-                >
-                  BETTER TOOLS // BIGGER DREAMS
-                </div>
                 <img
                   src={`${import.meta.env.BASE_URL}assets/anime/skills.png`}
                   alt="Mohsin Ahmad skills artwork"

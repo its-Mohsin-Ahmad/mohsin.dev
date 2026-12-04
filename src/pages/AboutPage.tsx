@@ -189,18 +189,6 @@ export const AboutPage: React.FC = () => {
                   maxWidth: '760px',
                 }}
               >
-                <div
-                  className="japanese-vertical"
-                  style={{
-                    position: 'absolute',
-                    right: '-1.5rem',
-                    top: '15%',
-                    zIndex: 4,
-                  }}
-                >
-                  うずまきナルト // DREAM CODE ACHIEVE
-                </div>
-
                 <img
                   ref={characterRef}
                   src={`${import.meta.env.BASE_URL}assets/anime/about.png`}

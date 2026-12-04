@@ -280,20 +280,6 @@ export const HomePage: React.FC = () => {
                 </span>
               </h1>
 
-              {/* Japanese Vertical Text Accent on Outer Edge */}
-              <div
-                className="japanese-vertical"
-                style={{
-                  position: 'absolute',
-                  right: '0',
-                  top: '12%',
-                  zIndex: 2,
-                  fontSize: '0.95rem',
-                }}
-              >
-                うずまきナルト // NEVER GIVE UP
-              </div>
-
               {/* Foreground Layer (z-index: 3): Large Anchored Centered Portrait */}
               <div
                 className="hero-character-col"
