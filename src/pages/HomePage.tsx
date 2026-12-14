@@ -119,8 +119,8 @@ export const HomePage: React.FC = () => {
   return (
     <div ref={heroRef} style={{ position: 'relative', overflow: 'hidden' }}>
       <SEO
-        title="Mohsin Ahmad — Frontend Web Developer & Software Engineering Student"
-        description="Portfolio of Mohsin Ahmad — Software Engineering student at Islamia College Peshawar (CGPA 3.95) and Frontend Web Developer crafting modern, responsive React, JavaScript, and GSAP web experiences."
+        title="Mohsin Ahmad — Full Stack Developer & Software Engineering Student"
+        description="Portfolio of Mohsin Ahmad — Software Engineering student at Islamia College Peshawar (CGPA 3.95) and Full Stack Developer crafting modern, responsive React, TypeScript, PostgreSQL, and GSAP web experiences."
         path="/"
         image={`${SITE_URL}/assets/anime/home.png`}
         type="profile"

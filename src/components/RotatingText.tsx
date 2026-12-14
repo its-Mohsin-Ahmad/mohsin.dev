@@ -7,7 +7,7 @@ interface RotatingTextProps {
 }
 
 export const RotatingText: React.FC<RotatingTextProps> = ({
-  words = ['CREATIVE WEB DEVELOPER', 'UI/UX INTERFACE DESIGNER', 'MODERN FRONTEND ARCHITECT', 'MOTION & INTERACTION SPECIALIST'],
+  words = ['FULL STACK WEB DEVELOPER', 'UI/UX INTERFACE DESIGNER', 'MODERN FULL STACK ARCHITECT', 'MOTION & INTERACTION SPECIALIST'],
   interval = 3000,
   className = '',
 }) => {

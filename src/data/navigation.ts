@@ -14,14 +14,14 @@ export const navItems: NavItem[] = [
 
 export const contactInfo = {
   name: 'Mohsin Ahmad',
-  role: 'Software Engineering Student | Frontend Web Developer',
+  role: 'Software Engineering Student | Full Stack Developer',
   institution: 'Islamia College Peshawar',
   cgpa: '3.95 / 4.00',
   session: '2025 – 2029',
   semester: '3rd Semester',
-  tagline: 'Motivated Software Engineering student and Frontend Developer crafting modern, responsive web experiences with clean code and interactive motion.',
+  tagline: 'Motivated Software Engineering student and Full Stack Developer crafting modern, responsive web experiences with clean code and interactive motion.',
   aboutBio:
-    'Motivated Software Engineering student at Islamia College Peshawar with a strong academic record (CGPA 3.95/4.00) and an active focus on frontend web development, software engineering, and business intelligence. Skilled in HTML, CSS, JavaScript, Bootstrap, Tailwind CSS, React, and modern web architectures. Eager to apply technical knowledge, creativity, and problem-solving abilities to practical, high-impact projects.',
+    'Motivated Software Engineering student at Islamia College Peshawar with a strong academic record (CGPA 3.95/4.00) and an active focus on full stack web development, software engineering, and business intelligence. Familiar with HTML, CSS, JavaScript, React, Bootstrap, Tailwind CSS, Supabase, Firebase, PostgreSQL, Microsoft Excel, and Power BI. Eager to apply technical knowledge, creativity, and problem-solving abilities to practical, high-impact projects.',
   whatsapp: {
     display: '03305205409',
     intl: '+92 330 5205409',
@@ -37,7 +37,7 @@ export const contactInfo = {
   facebook: 'https://facebook.com/profile.php?id=61586514629344',
   experience: {
     excel: '1 year in MS Excel & Business Intelligence',
-    frontend: '8 months in Frontend Development',
+    frontend: '8 months in Full Stack Development',
     summary:
       'Currently focused on learning and building skills through academic study and personal projects to gain practical experience in web development and software engineering.'
   },

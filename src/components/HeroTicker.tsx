@@ -8,7 +8,7 @@ interface HeroTickerProps {
 const DEFAULT_ITEMS = [
   'Full Stack Developer',
   'UI/UX Designer',
-  'Frontend Engineer',
+  'Full Stack Engineer',
   'React & TypeScript',
   'Business Intelligence',
   'Power BI',

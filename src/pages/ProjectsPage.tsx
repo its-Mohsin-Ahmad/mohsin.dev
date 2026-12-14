@@ -14,7 +14,7 @@ export const ProjectsPage: React.FC = () => {
     <div ref={pageRef} style={{ position: 'relative', overflowX: 'hidden' }}>
       <SEO
         title="Projects — Mohsin Ahmad | Web Applications & UI/UX Showcase"
-        description="Explore Mohsin Ahmad's frontend and full-stack web development projects including BE CAREFUL, SRMS, GTA Supercar Rental, LUNA, INFINITY, VICTORIA, TIME TO FLY, YOU CAN, PAYBACK, MONSTER ENERGIES, NOTESHARE, and PESHAWARS."
+        description="Explore Mohsin Ahmad's full stack web development projects including BE CAREFUL, SRMS, GTA Supercar Rental, LUNA, INFINITY, VICTORIA, TIME TO FLY, YOU CAN, PAYBACK, MONSTER ENERGIES, NOTESHARE, and PESHAWARS."
         path="/projects"
         image={`${SITE_URL}/assets/anime/projects.png`}
         structuredData={{

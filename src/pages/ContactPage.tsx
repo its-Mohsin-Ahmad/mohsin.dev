@@ -101,8 +101,8 @@ export const ContactPage: React.FC = () => {
   return (
     <div ref={containerRef} style={{ position: 'relative', overflow: 'hidden' }}>
       <SEO
-        title="Contact Mohsin Ahmad — Hire Frontend Web Developer"
-        description="Get in touch with Mohsin Ahmad for frontend web development, React projects, UI/UX design, or business intelligence collaborations via email or WhatsApp."
+        title="Contact Mohsin Ahmad — Hire Full Stack Developer"
+        description="Get in touch with Mohsin Ahmad for full stack web development, React & PostgreSQL projects, UI/UX design, or business intelligence collaborations via email or WhatsApp."
         path="/contact"
         image={`${SITE_URL}/assets/anime/home.png`}
         structuredData={{
