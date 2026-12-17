@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { KonohaLogo } from './KonohaLogo';
 import { navItems, contactInfo } from '../data/navigation';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import { MobileMenu } from './MobileMenu';
 import { Menu, Download } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
+  const { profile } = usePortfolioData();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -115,7 +117,7 @@ export const Navbar: React.FC = () => {
             {/* Action Button & Mobile Menu Toggle */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <a
-                href={contactInfo.cvUrl}
+                href={profile.cvUrl || contactInfo.cvUrl}
                 download="Mohsin-Ahmad-CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -3,10 +3,13 @@ import { contactInfo } from '../data/navigation';
 import { TextScramble } from '../components/TextScramble';
 import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
+import { submitContactMessage } from '../services/contactService';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import { MessageCircle, Mail, Copy, Check, Send, AlertCircle, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 
 export const ContactPage: React.FC = () => {
+  const { profile } = usePortfolioData();
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Form State
@@ -19,6 +22,7 @@ export const ContactPage: React.FC = () => {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -38,15 +42,16 @@ export const ContactPage: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
+  const activeEmail = profile.email || contactInfo.email.address;
   const handleCopyEmail = async () => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(contactInfo.email.address);
+        await navigator.clipboard.writeText(activeEmail);
         setCopiedEmail(true);
         setTimeout(() => setCopiedEmail(false), 3000);
       } else {
         const textArea = document.createElement('textarea');
-        textArea.value = contactInfo.email.address;
+        textArea.value = activeEmail;
         document.body.appendChild(textArea);
         textArea.focus();
         textArea.select();
@@ -79,14 +84,25 @@ export const ContactPage: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (isSubmitting || !validate()) return;
 
+    setSubmitError(null);
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      await submitContactMessage({
+        name: formData.fullName,
+        email: formData.email,
+        subject: formData.projectType
+          ? `${formData.projectType} Inquiry`
+          : 'Portfolio Contact Inquiry',
+        message: formData.message,
+        projectType: formData.projectType,
+        budget: formData.budget,
+      });
+
       setSubmitSuccess(true);
       setFormData({
         fullName: '',
@@ -95,7 +111,15 @@ export const ContactPage: React.FC = () => {
         budget: '',
         message: '',
       });
-    }, 1000);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Could not send your message right now. Please try WhatsApp or email.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -470,6 +494,24 @@ export const ContactPage: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
+                  {submitError && (
+                    <div
+                      style={{
+                        padding: '0.85rem 1rem',
+                        borderRadius: '8px',
+                        backgroundColor: 'rgba(239, 68, 68, 0.12)',
+                        border: '1px solid rgba(239, 68, 68, 0.35)',
+                        color: '#FCA5A5',
+                        fontSize: '0.85rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                      }}
+                    >
+                      <AlertCircle size={16} />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
                   {/* Full Name */}
                   <div>
                     <label

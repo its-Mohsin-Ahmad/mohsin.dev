@@ -1,0 +1,74 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true
+        )
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') && email.size() <= 160;
+    }
+
+    // Admin user metadata: only readable by the owner or an admin; never writable from client (prevents role escalation)
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow create, update, delete: if false;
+    }
+
+    // Public contact form submissions: anyone can create with strict validation; only admin can read/update/delete
+    match /contactMessages/{messageId} {
+      allow create: if
+        request.resource.data.keys().hasAll(['name', 'email', 'subject', 'message', 'createdAt', 'isRead', 'status']) &&
+        request.resource.data.keys().hasOnly(['id', 'name', 'email', 'subject', 'message', 'projectType', 'budget', 'createdAt', 'isRead', 'status']) &&
+        isValidString(request.resource.data.name, 2, 100) &&
+        isValidEmail(request.resource.data.email) &&
+        isValidString(request.resource.data.subject, 2, 160) &&
+        isValidString(request.resource.data.message, 10, 4000) &&
+        request.resource.data.isRead == false &&
+        request.resource.data.status == 'unread';
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Portfolio projects: public can read published projects only; admin has full access
+    match /projects/{projectId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Skills: public can read enabled skills only; admin has full access
+    match /skills/{skillId} {
+      allow read: if resource.data.enabled == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Public portfolio profile: public can read; only admin can write
+    match /profile/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Publicly safe website settings: public can read; only admin can write
+    match /settings/{docId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+  }
+}

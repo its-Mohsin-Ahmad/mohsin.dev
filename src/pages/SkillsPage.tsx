@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { skillsData } from '../data/skills';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import { TechCard } from '../components/TechCard';
 import { TextScramble } from '../components/TextScramble';
 import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
@@ -12,6 +13,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export const SkillsPage: React.FC = () => {
+  const { skills: liveSkills } = usePortfolioData();
+  const activeSkills = liveSkills.length > 0 ? liveSkills : skillsData;
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -213,7 +216,7 @@ export const SkillsPage: React.FC = () => {
         <div className="container">
           <div className="skills-grid-container skills-auto-marquee">
             <div className="skills-auto-track">
-              {[...skillsData, ...skillsData].map((skill, idx) => (
+              {[...activeSkills, ...activeSkills].map((skill, idx) => (
                 <div key={`${skill.id}-${idx}`} className="skills-grid-item" style={{ flex: '0 0 auto' }}>
                   <TechCard skill={skill} />
                 </div>

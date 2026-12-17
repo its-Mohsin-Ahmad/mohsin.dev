@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { projectsData } from '../data/projects';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import { ProjectCard } from '../components/ProjectCard';
 import { TextScramble } from '../components/TextScramble';
 import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
@@ -8,6 +9,8 @@ import { SEO, SITE_URL } from '../components/SEO';
 import { ArrowRight, Compass } from 'lucide-react';
 
 export const ProjectsPage: React.FC = () => {
+  const { projects: liveProjects } = usePortfolioData();
+  const activeProjects = liveProjects.length > 0 ? liveProjects : projectsData;
   const pageRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -198,7 +201,7 @@ export const ProjectsPage: React.FC = () => {
                     color: '#FFF',
                   }}
                 >
-                  TOTAL <span style={{ color: 'var(--color-orange-primary)' }}>{String(projectsData.length).padStart(2, '0')}</span> PROJECTS
+                  TOTAL <span style={{ color: 'var(--color-orange-primary)' }}>{String(activeProjects.length).padStart(2, '0')}</span> PROJECTS
                 </div>
               </div>
             </div>
@@ -221,7 +224,7 @@ export const ProjectsPage: React.FC = () => {
         <div className="container">
           <div className="projects-auto-marquee">
             <div className="projects-auto-track">
-              {[...projectsData, ...projectsData].map((project, idx) => (
+              {[...activeProjects, ...activeProjects].map((project, idx) => (
                 <ProjectCard key={`${project.id}-${idx}`} project={project} />
               ))}
             </div>

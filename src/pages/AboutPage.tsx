@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { contactInfo } from '../data/navigation';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import { TextScramble } from '../components/TextScramble';
 import { RevealParagraph, InlinePill } from '../components/RevealParagraph';
 import { SEO, SITE_URL } from '../components/SEO';
@@ -11,6 +12,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export const AboutPage: React.FC = () => {
+  const { profile } = usePortfolioData();
   const containerRef = useRef<HTMLDivElement>(null);
   const characterRef = useRef<HTMLImageElement>(null);
   const timelineLineRef = useRef<HTMLDivElement>(null);
@@ -263,7 +265,7 @@ export const AboutPage: React.FC = () => {
                 </Link>
 
                 <a
-                  href={contactInfo.cvUrl}
+                  href={profile.cvUrl || contactInfo.cvUrl}
                   download="Mohsin-Ahmad-CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"

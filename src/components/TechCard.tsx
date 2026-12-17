@@ -4,7 +4,7 @@ import { SkillLogo } from './SkillLogos';
 import gsap from 'gsap';
 
 interface TechCardProps {
-  skill: Skill;
+  skill: Skill & { iconUrl?: string };
 }
 
 export const TechCard: React.FC<TechCardProps> = ({ skill }) => {
@@ -101,7 +101,15 @@ export const TechCard: React.FC<TechCardProps> = ({ skill }) => {
             filter: `drop-shadow(0 10px 24px ${skill.iconColor}40)`,
           }}
         >
-          <SkillLogo id={skill.id} size={76} />
+          {skill.iconUrl ? (
+            <img
+              src={skill.iconUrl}
+              alt={`${skill.name} logo`}
+              style={{ width: '76px', height: '76px', objectFit: 'contain' }}
+            />
+          ) : (
+            <SkillLogo id={skill.id} size={76} />
+          )}
         </div>
 
         {/* Skill Name */}

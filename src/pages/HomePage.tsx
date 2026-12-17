@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { projectsData } from '../data/projects';
 import { skillsData } from '../data/skills';
 import { contactInfo } from '../data/navigation';
+import { usePortfolioData } from '../context/PortfolioDataContext';
 import { ProjectCard } from '../components/ProjectCard';
 import { TechCard } from '../components/TechCard';
 import { GithubIcon } from '../components/GithubIcon';
@@ -21,6 +22,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export const HomePage: React.FC = () => {
+  const { projects: liveProjects, skills: liveSkills, profile } = usePortfolioData();
+  const activeProjects = liveProjects.length > 0 ? liveProjects : projectsData;
+  const activeSkills = liveSkills.length > 0 ? liveSkills : skillsData;
   const heroRef = useRef<HTMLDivElement>(null);
   const characterRef = useRef<HTMLImageElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
@@ -293,10 +297,10 @@ export const HomePage: React.FC = () => {
                   maxWidth: '760px',
                 }}
               >
-                <img
+                  <img
                   ref={characterRef}
-                  src={`${import.meta.env.BASE_URL}assets/anime/home.png`}
-                  alt="Mohsin Ahmad portrait"
+                  src={profile.avatarUrl || `${import.meta.env.BASE_URL}assets/anime/home.png`}
+                  alt={`${profile.fullName} portrait`}
                   className="hero-3d-img"
                   style={{
                     display: 'block',
@@ -363,7 +367,7 @@ export const HomePage: React.FC = () => {
                 </Link>
 
                 <a
-                  href={contactInfo.cvUrl}
+                  href={profile.cvUrl || contactInfo.cvUrl}
                   download="Mohsin-Ahmad-CV.pdf"
                   className="btn-secondary"
                   style={{
@@ -642,7 +646,7 @@ export const HomePage: React.FC = () => {
           {/* Square Project Cards Auto-Scrolling Left */}
           <div className="projects-auto-marquee">
             <div className="projects-auto-track">
-              {[...projectsData, ...projectsData].map((project, idx) => (
+              {[...activeProjects, ...activeProjects].map((project, idx) => (
                 <div key={`${project.id}-${idx}`} className="featured-card-wrap" style={{ flex: '0 0 auto' }}>
                   <ProjectCard project={project} />
                 </div>
@@ -708,7 +712,7 @@ export const HomePage: React.FC = () => {
 
           <div className="skills-auto-marquee">
             <div className="skills-auto-track">
-              {[...skillsData, ...skillsData].map((skill, idx) => (
+              {[...activeSkills, ...activeSkills].map((skill, idx) => (
                 <TechCard key={`${skill.id}-${idx}`} skill={skill} />
               ))}
             </div>
