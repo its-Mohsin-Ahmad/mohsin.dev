@@ -33,12 +33,15 @@ const AdminAuthContext = createContext<AdminAuthContextType>({
 
 export const useAdminAuth = () => useContext(AdminAuthContext);
 
-const ADMIN_ALLOWLIST_EMAIL = 'mohsinahamaddeveloper@gmail.com';
+const ADMIN_ALLOWLIST_EMAILS = [
+  'mohsinahmaddeveloper@gmail.com',
+  'mohsinahamaddeveloper@gmail.com',
+];
 
 async function verifyAdminPrivilege(firebaseUser: User): Promise<boolean> {
   try {
-    const userEmail = firebaseUser.email?.toLowerCase().trim();
-    if (userEmail !== ADMIN_ALLOWLIST_EMAIL) {
+    const userEmail = firebaseUser.email?.toLowerCase().trim() ?? '';
+    if (!ADMIN_ALLOWLIST_EMAILS.includes(userEmail)) {
       return false;
     }
 

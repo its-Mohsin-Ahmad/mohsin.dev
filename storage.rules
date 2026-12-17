@@ -5,6 +5,7 @@ service firebase.storage {
 
     function isAdmin() {
       return request.auth != null && (
+        request.auth.token.email == 'mohsinahmaddeveloper@gmail.com' ||
         request.auth.token.email == 'mohsinahamaddeveloper@gmail.com' ||
         request.auth.token.admin == true ||
         (
