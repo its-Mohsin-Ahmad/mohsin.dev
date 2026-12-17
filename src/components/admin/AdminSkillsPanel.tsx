@@ -40,11 +40,13 @@ export const AdminSkillsPanel: React.FC<AdminSkillsPanelProps> = ({
   const [form, setForm] = useState<SkillInput>(EMPTY_SKILL);
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PortfolioSkill | null>(null);
 
   const openCreate = () => {
     const nextOrder = skills.length + 1;
     setEditingId(null);
+    setFormError(null);
     setForm({
       ...EMPTY_SKILL,
       number: String(nextOrder).padStart(2, '0'),
@@ -55,6 +57,7 @@ export const AdminSkillsPanel: React.FC<AdminSkillsPanelProps> = ({
 
   const openEdit = (s: PortfolioSkill) => {
     setEditingId(s.id);
+    setFormError(null);
     setForm({
       number: s.number,
       name: s.name,
@@ -72,8 +75,11 @@ export const AdminSkillsPanel: React.FC<AdminSkillsPanelProps> = ({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     if (!form.name.trim() || !form.description.trim()) {
-      onNotify('error', 'Missing fields', 'Skill name and description are required.');
+      const msg = 'Skill name and description are required.';
+      setFormError(msg);
+      onNotify('error', 'Missing fields', msg);
       return;
     }
 
@@ -97,7 +103,9 @@ export const AdminSkillsPanel: React.FC<AdminSkillsPanelProps> = ({
       }
       setModalOpen(false);
     } catch (err) {
-      onNotify('error', 'Save failed', err instanceof Error ? err.message : undefined);
+      const msg = err instanceof Error ? err.message : 'Unable to save skill.';
+      setFormError(msg);
+      onNotify('error', 'Save failed', msg);
     } finally {
       setSaving(false);
     }
@@ -387,7 +395,21 @@ export const AdminSkillsPanel: React.FC<AdminSkillsPanelProps> = ({
               </button>
             </div>
 
-            <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
+            <form onSubmit={handleSave} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem' }}>
+              {formError && (
+                <div
+                  style={{
+                    padding: '0.75rem 0.9rem',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(239, 68, 68, 0.14)',
+                    border: '1px solid rgba(239, 68, 68, 0.4)',
+                    color: '#FCA5A5',
+                    fontSize: '0.84rem',
+                  }}
+                >
+                  {formError}
+                </div>
+              )}
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '0.75rem' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', color: '#94A3B8', marginBottom: '0.35rem' }}>
@@ -478,7 +500,7 @@ export const AdminSkillsPanel: React.FC<AdminSkillsPanelProps> = ({
                   Custom Icon URL (optional)
                 </label>
                 <input
-                  type="url"
+                  type="text"
                   value={form.iconUrl ?? ''}
                   onChange={(e) => setForm((p) => ({ ...p, iconUrl: e.target.value }))}
                   placeholder="https://..."

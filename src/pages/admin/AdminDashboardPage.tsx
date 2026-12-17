@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { SEO } from '../../components/SEO';
 import { subscribeContactMessages } from '../../services/contactService';
-import { subscribeAllProjects } from '../../services/projectsService';
-import { subscribeAllSkills } from '../../services/skillsService';
-import { DEFAULT_PROFILE, subscribeProfile } from '../../services/profileService';
+import { subscribeAllProjects, seedDefaultProjects } from '../../services/projectsService';
+import { subscribeAllSkills, seedDefaultSkills } from '../../services/skillsService';
+import { DEFAULT_PROFILE, subscribeProfile, saveProfile } from '../../services/profileService';
 import type {
   ContactMessage,
   PortfolioProfile,
@@ -19,6 +19,7 @@ import { AdminProjectsPanel } from '../../components/admin/AdminProjectsPanel';
 import { AdminSkillsPanel } from '../../components/admin/AdminSkillsPanel';
 import { AdminProfilePanel } from '../../components/admin/AdminProfilePanel';
 import {
+  AlertTriangle,
   ChevronLeft,
   ChevronRight,
   Cpu,
@@ -48,10 +49,13 @@ export const AdminDashboardPage: React.FC = () => {
   const [loadingMessages, setLoadingMessages] = useState(true);
   const [loadingProjects, setLoadingProjects] = useState(true);
   const [loadingSkills, setLoadingSkills] = useState(true);
+  const [firestoreError, setFirestoreError] = useState<string | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const initialMessagesLoaded = useRef(false);
   const prevUnreadIds = useRef<Set<string>>(new Set());
+  const autoSeededProjects = useRef(false);
+  const autoSeededSkills = useRef(false);
 
   const pushToast = useCallback(
     (type: 'success' | 'error' | 'info', title: string, message?: string) => {
@@ -89,6 +93,7 @@ export const AdminDashboardPage: React.FC = () => {
       },
       (err) => {
         setLoadingMessages(false);
+        setFirestoreError(err.message);
         pushToast('error', 'Messages listener error', err.message);
       }
     );
@@ -97,9 +102,20 @@ export const AdminDashboardPage: React.FC = () => {
       (items) => {
         setProjects(items);
         setLoadingProjects(false);
+        setFirestoreError(null);
+        if (items.length === 0 && !autoSeededProjects.current) {
+          autoSeededProjects.current = true;
+          seedDefaultProjects()
+            .then((count) => pushToast('info', 'Portfolio projects synced', `Imported ${count} projects to Firestore.`))
+            .catch((err) => {
+              const msg = err instanceof Error ? err.message : 'Unable to initialize projects.';
+              setFirestoreError(msg);
+            });
+        }
       },
       (err) => {
         setLoadingProjects(false);
+        setFirestoreError(err.message);
         pushToast('error', 'Projects listener error', err.message);
       }
     );
@@ -108,17 +124,35 @@ export const AdminDashboardPage: React.FC = () => {
       (items) => {
         setSkills(items);
         setLoadingSkills(false);
+        if (items.length === 0 && !autoSeededSkills.current) {
+          autoSeededSkills.current = true;
+          seedDefaultSkills()
+            .then((count) => pushToast('info', 'Portfolio skills synced', `Imported ${count} skills to Firestore.`))
+            .catch((err) => {
+              const msg = err instanceof Error ? err.message : 'Unable to initialize skills.';
+              setFirestoreError(msg);
+            });
+        }
       },
       (err) => {
         setLoadingSkills(false);
+        setFirestoreError(err.message);
         pushToast('error', 'Skills listener error', err.message);
       }
     );
 
     const unsubProfile = subscribeProfile(
-      (prof) => setProfile(prof),
-      (err) => pushToast('error', 'Profile listener error', err.message)
+      (prof) => {
+        setProfile(prof);
+      },
+      (err) => {
+        setFirestoreError(err.message);
+        pushToast('error', 'Profile listener error', err.message);
+      }
     );
+
+    // Ensure main profile doc exists in Firestore on first admin visit
+    saveProfile({}).catch(() => {});
 
     return () => {
       unsubMessages();
@@ -448,6 +482,30 @@ export const AdminDashboardPage: React.FC = () => {
         </header>
 
         <main style={{ padding: 'clamp(1.25rem, 3vw, 2rem)', flex: 1 }}>
+          {firestoreError && (
+            <div
+              style={{
+                backgroundColor: 'rgba(239, 68, 68, 0.12)',
+                border: '1px solid rgba(239, 68, 68, 0.4)',
+                borderRadius: '12px',
+                padding: '1rem 1.25rem',
+                marginBottom: '1.25rem',
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '0.75rem',
+                color: '#FCA5A5',
+                fontSize: '0.88rem',
+                lineHeight: 1.5,
+              }}
+            >
+              <AlertTriangle size={18} color="#EF4444" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div>
+                <strong style={{ color: '#F8FAFC' }}>Firestore Permission / Connection Error:</strong> {firestoreError}.{' '}
+                Make sure you created <strong>Firestore Database</strong> in Firebase Console and published{' '}
+                <code>firestore.rules</code> &amp; <code>storage.rules</code>.
+              </div>
+            </div>
+          )}
           {activeTab === 'overview' && (
             <AdminOverviewPanel
               messages={messages}

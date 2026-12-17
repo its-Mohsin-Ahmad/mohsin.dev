@@ -301,7 +301,7 @@ export const AdminProfilePanel: React.FC<AdminProfilePanelProps> = ({ profile, o
               GitHub URL
             </label>
             <input
-              type="url"
+              type="text"
               value={form.githubUrl}
               onChange={(e) => setForm((p) => ({ ...p, githubUrl: e.target.value }))}
               style={inputStyle}
@@ -312,7 +312,7 @@ export const AdminProfilePanel: React.FC<AdminProfilePanelProps> = ({ profile, o
               LinkedIn URL
             </label>
             <input
-              type="url"
+              type="text"
               value={form.linkedinUrl}
               onChange={(e) => setForm((p) => ({ ...p, linkedinUrl: e.target.value }))}
               style={inputStyle}

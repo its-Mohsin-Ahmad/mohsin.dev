@@ -6,7 +6,6 @@ import {
   query,
   serverTimestamp,
   setDoc,
-  updateDoc,
   where,
   writeBatch,
   type Unsubscribe,
@@ -88,10 +87,14 @@ export async function createProject(data: ProjectInput): Promise<string> {
 }
 
 export async function updateProject(id: string, data: Partial<ProjectInput>): Promise<void> {
-  await updateDoc(doc(db, COLLECTION_NAME, id), {
-    ...data,
-    updatedAt: serverTimestamp(),
-  });
+  await setDoc(
+    doc(db, COLLECTION_NAME, id),
+    {
+      ...data,
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
 }
 
 export async function deleteProject(id: string): Promise<void> {

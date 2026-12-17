@@ -60,6 +60,7 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
   const [uploadingGallery, setUploadingGallery] = useState(false);
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PortfolioProject | null>(null);
 
   const filtered = projects.filter((p) => {
@@ -75,6 +76,7 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
   const openCreate = () => {
     const nextOrder = projects.length + 1;
     setEditingId(null);
+    setFormError(null);
     setForm({
       ...EMPTY_FORM,
       number: String(nextOrder).padStart(2, '0'),
@@ -86,6 +88,7 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
 
   const openEdit = (p: PortfolioProject) => {
     setEditingId(p.id);
+    setFormError(null);
     setForm({
       number: p.number,
       title: p.title,
@@ -142,8 +145,11 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
     if (!form.title.trim() || !form.description.trim()) {
-      onNotify('error', 'Missing required fields', 'Project title and description are required.');
+      const msg = 'Project title and description are required.';
+      setFormError(msg);
+      onNotify('error', 'Missing required fields', msg);
       return;
     }
 
@@ -152,14 +158,21 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
       .map((t) => t.trim())
       .filter(Boolean);
 
+    const normalizeUrl = (val: string) => {
+      const trimmed = val.trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('/')) return trimmed;
+      return `https://${trimmed}`;
+    };
+
     const payload: ProjectInput = {
       ...form,
       title: form.title.trim(),
       subtitle: form.subtitle.trim() || form.category.trim(),
       category: form.category.trim() || 'WEB APP',
       description: form.description.trim(),
-      liveUrl: form.liveUrl.trim(),
-      githubUrl: form.githubUrl?.trim() || '',
+      liveUrl: normalizeUrl(form.liveUrl),
+      githubUrl: normalizeUrl(form.githubUrl ?? ''),
       image: form.image.trim() || '/assets/projects/be-careful.png',
       tags: parsedTags,
       number: String(form.order).padStart(2, '0'),
@@ -176,7 +189,9 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
       }
       setModalOpen(false);
     } catch (err) {
-      onNotify('error', 'Save failed', err instanceof Error ? err.message : undefined);
+      const msg = err instanceof Error ? err.message : 'Unable to save project.';
+      setFormError(msg);
+      onNotify('error', 'Save failed', msg);
     } finally {
       setSaving(false);
     }
@@ -587,7 +602,21 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
               </button>
             </div>
 
-            <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <form onSubmit={handleSave} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {formError && (
+                <div
+                  style={{
+                    padding: '0.75rem 0.9rem',
+                    borderRadius: '8px',
+                    backgroundColor: 'rgba(239, 68, 68, 0.14)',
+                    border: '1px solid rgba(239, 68, 68, 0.4)',
+                    color: '#FCA5A5',
+                    fontSize: '0.84rem',
+                  }}
+                >
+                  {formError}
+                </div>
+              )}
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '0.85rem' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', color: '#94A3B8', marginBottom: '0.35rem' }}>
@@ -663,7 +692,7 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
                     Live Demo URL
                   </label>
                   <input
-                    type="url"
+                    type="text"
                     value={form.liveUrl}
                     onChange={(e) => setForm((p) => ({ ...p, liveUrl: e.target.value }))}
                     placeholder="https://..."
@@ -675,7 +704,7 @@ export const AdminProjectsPanel: React.FC<AdminProjectsPanelProps> = ({
                     GitHub Repository URL
                   </label>
                   <input
-                    type="url"
+                    type="text"
                     value={form.githubUrl ?? ''}
                     onChange={(e) => setForm((p) => ({ ...p, githubUrl: e.target.value }))}
                     placeholder="https://github.com/..."

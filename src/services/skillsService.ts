@@ -6,7 +6,6 @@ import {
   query,
   serverTimestamp,
   setDoc,
-  updateDoc,
   where,
   writeBatch,
   type Unsubscribe,
@@ -80,10 +79,14 @@ export async function createSkill(data: SkillInput): Promise<string> {
 }
 
 export async function updateSkill(id: string, data: Partial<SkillInput>): Promise<void> {
-  await updateDoc(doc(db, COLLECTION_NAME, id), {
-    ...data,
-    updatedAt: serverTimestamp(),
-  });
+  await setDoc(
+    doc(db, COLLECTION_NAME, id),
+    {
+      ...data,
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
 }
 
 export async function deleteSkill(id: string): Promise<void> {
