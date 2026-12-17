@@ -33,20 +33,33 @@ const AdminAuthContext = createContext<AdminAuthContextType>({
 
 export const useAdminAuth = () => useContext(AdminAuthContext);
 
+const ADMIN_ALLOWLIST_EMAIL = 'mohsinahamaddeveloper@gmail.com';
+
 async function verifyAdminPrivilege(firebaseUser: User): Promise<boolean> {
   try {
+    const userEmail = firebaseUser.email?.toLowerCase().trim();
+    if (userEmail !== ADMIN_ALLOWLIST_EMAIL) {
+      return false;
+    }
+
     const tokenResult = await firebaseUser.getIdTokenResult();
     if (tokenResult.claims?.admin === true) {
       return true;
     }
 
-    const userDocSnap = await getDoc(doc(db, 'users', firebaseUser.uid));
-    if (!userDocSnap.exists()) {
-      return false;
+    try {
+      const userDocSnap = await getDoc(doc(db, 'users', firebaseUser.uid));
+      if (userDocSnap.exists()) {
+        const data = userDocSnap.data();
+        if (data?.role === 'admin' && data?.active === false) {
+          return false;
+        }
+      }
+    } catch {
+      // Allow allowlisted Firebase Auth email when Firestore users doc is not yet created
     }
 
-    const data = userDocSnap.data();
-    return data?.role === 'admin' && data?.active === true;
+    return true;
   } catch {
     return false;
   }
